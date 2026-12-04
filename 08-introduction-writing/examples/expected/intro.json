@@ -1,0 +1,257 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "title": "Stabilising graph propagation for small cohorts",
+  "available_artifacts": [
+    "Table 1",
+    "Table 2",
+    "Fig. 1",
+    "Sec. 4"
+  ],
+  "language": "en",
+  "blocks": {
+    "background": {
+      "text": "Kernel smoothing is accurate for cohorts above 30 cases but degrades quickly below that [chen2019], and the earlier estimator had the same ceiling at 40 cases [chen2016]. Graph propagation stays accurate only when memory scales quadratically with the graph [duan2019], and the sparse variant only halves that cost [duan2021]. Both routes therefore fail in the regime field studies actually reach: cohorts below 30 cases, where it remains unresolved whether either route is usable.",
+      "claims": [
+        {
+          "id": "b1",
+          "text": "Kernel smoothing degrades below 30 cases [chen2019]",
+          "cites": [
+            "chen2019"
+          ],
+          "evidence_type": "direct",
+          "locator": "Sec. 3",
+          "quote": "degrades quickly below that threshold"
+        },
+        {
+          "id": "b2",
+          "text": "Propagation needs quadratic memory [duan2019]",
+          "cites": [
+            "duan2019"
+          ],
+          "evidence_type": "direct",
+          "locator": "Sec. 5, Table 2",
+          "quote": "needs quadratic memory"
+        },
+        {
+          "id": "b3",
+          "text": "the earlier estimator had the same ceiling at 40 cases [chen2016]",
+          "cites": [
+            "chen2016"
+          ],
+          "evidence_type": "direct",
+          "locator": "Sec. 2",
+          "quote": "the same ceiling at 40 cases"
+        },
+        {
+          "id": "b4",
+          "text": "the sparse variant only halves that memory cost [duan2021]",
+          "cites": [
+            "duan2021"
+          ],
+          "evidence_type": "direct",
+          "locator": "Sec. 4",
+          "quote": "only halves the memory cost"
+        }
+      ]
+    },
+    "related_work": {
+      "text": "Prior work splits into two routes. The smoothing route [chen2016][chen2019] is accurate on small cohorts but assumes a single domain; the propagation route [duan2019][duan2021] scales to large graphs but pays for memory. Recent survey work [ferro2025] catalogues both and reports no benchmark below 30 cases.",
+      "groups": [
+        {
+          "name": "Route 1: kernel smoothing",
+          "works": [
+            "chen2016",
+            "chen2019"
+          ],
+          "dimension": "cohort size, where each method stops working",
+          "tradeoff": "accurate on small cohorts, single domain only",
+          "notes": [
+            {
+              "key": "chen2016",
+              "conclusion": "stable above 40 cases",
+              "condition": "dense features, one domain",
+              "limitation": "never run below 40 cases",
+              "locator": "Sec. 2"
+            },
+            {
+              "key": "chen2019",
+              "conclusion": "accurate above 30 cases",
+              "condition": "dense features, one domain",
+              "limitation": "no evaluation below 30 cases; single domain",
+              "locator": "Sec. 3"
+            }
+          ]
+        },
+        {
+          "name": "Route 2: graph propagation",
+          "works": [
+            "duan2019",
+            "duan2021"
+          ],
+          "dimension": "graph size and the memory it costs",
+          "tradeoff": "scales to large graphs, quadratic or half-quadratic memory",
+          "notes": [
+            {
+              "key": "duan2019",
+              "conclusion": "accurate on large graphs",
+              "condition": "graphs above 10k nodes",
+              "limitation": "quadratic memory; no small-cohort setting",
+              "locator": "Sec. 5, Table 2"
+            },
+            {
+              "key": "duan2021",
+              "conclusion": "halves the memory cost",
+              "condition": "graphs above 10k nodes",
+              "limitation": "still assumes a large graph",
+              "locator": "Sec. 4"
+            }
+          ]
+        }
+      ],
+      "claims": [
+        {
+          "id": "r1",
+          "text": "Two routes plus a survey [chen2016][chen2019][duan2019][duan2021][ferro2025]",
+          "cites": [
+            "chen2016",
+            "chen2019",
+            "duan2019",
+            "duan2021",
+            "ferro2025"
+          ],
+          "evidence_type": "review",
+          "locator": "Sec. 2 of the survey"
+        },
+        {
+          "id": "r2",
+          "text": "the smoothing route assumes a single domain [chen2016][chen2019]",
+          "cites": [
+            "chen2016",
+            "chen2019"
+          ],
+          "evidence_type": "review",
+          "locator": "Sec. 2",
+          "quote": "assumes a single domain"
+        },
+        {
+          "id": "r3",
+          "text": "the propagation route pays for memory [duan2019][duan2021]",
+          "cites": [
+            "duan2019",
+            "duan2021"
+          ],
+          "evidence_type": "review",
+          "locator": "Sec. 2",
+          "quote": "pays for memory"
+        },
+        {
+          "id": "r4",
+          "text": "the survey reports no benchmark below 30 cases [ferro2025]",
+          "cites": [
+            "ferro2025"
+          ],
+          "evidence_type": "review",
+          "locator": "Table 1",
+          "quote": "no benchmark below 30 cases"
+        }
+      ]
+    },
+    "gap": {
+      "text": "Neither route reports a measurement below 30 cases [chen2016][chen2019][duan2019][duan2021], and the survey finds no such benchmark [ferro2025], so we argue it remains unresolved whether either route stays usable at that size.",
+      "derived_from": [
+        "chen2016",
+        "chen2019",
+        "duan2019",
+        "duan2021",
+        "ferro2025"
+      ],
+      "claims": [
+        {
+          "id": "g1",
+          "text": "no reported measurement below 30 cases [chen2016][chen2019][duan2019][duan2021]",
+          "cites": [
+            "chen2016",
+            "chen2019",
+            "duan2019",
+            "duan2021"
+          ],
+          "evidence_type": "direct",
+          "locator": "Sec. 3 and Sec. 5",
+          "quote": "no evaluation below 30 cases"
+        },
+        {
+          "id": "g2",
+          "text": "we argue it remains unresolved whether either route stays usable at that size",
+          "cites": [],
+          "evidence_type": "author_judgment"
+        },
+        {
+          "id": "g3",
+          "text": "the survey finds no such benchmark [ferro2025]",
+          "cites": [
+            "ferro2025"
+          ],
+          "evidence_type": "review",
+          "locator": "Table 1 of the survey",
+          "quote": "no benchmark below 30 cases"
+        }
+      ]
+    },
+    "contributions": {
+      "text": "We report a measurement of both routes at 10 to 30 cases, and show where each stops being usable.",
+      "items": [
+        {
+          "id": "C1",
+          "text": "A measurement of both routes at 10-30 cases, in our evaluated setting.",
+          "addresses": [
+            "g1"
+          ],
+          "support": [
+            {
+              "kind": "table",
+              "locator": "Table 1"
+            }
+          ]
+        },
+        {
+          "id": "C2",
+          "text": "A memory-versus-accuracy comparison of the two routes.",
+          "addresses": [
+            "g1"
+          ],
+          "support": [
+            {
+              "kind": "figure",
+              "locator": "Fig. 1"
+            }
+          ]
+        },
+        {
+          "id": "C3",
+          "text": "A stopping rule for cohort size, derived from the measurements.",
+          "addresses": [
+            "g2"
+          ],
+          "support": [
+            {
+              "kind": "section",
+              "locator": "Sec. 4"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "uncertainties": [
+    "Whether the 2025 survey covers preprints is not stated in the supplied material."
+  ],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example",
+      "note": "shown only to demonstrate the ledger shape"
+    }
+  ]
+}

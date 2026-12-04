@@ -1,0 +1,77 @@
+{
+  "case_id": "EXAMPLE-INTRO",
+  "status": "success",
+  "summary": {
+    "blocks": 4,
+    "claims": 11,
+    "contributions": 3,
+    "library_entries": 5,
+    "library_with_abstract": 4,
+    "library_unreadable": 0,
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "result": {
+    "manuscript": "introduction.md",
+    "evidence_map": "evidence-map.md",
+    "prose_trace": "trace.md",
+    "human_review": "human-review.md",
+    "ledger": "intro.json",
+    "qa_file": "qa.json"
+  },
+  "evidence_index": {
+    "立得住 / background": {
+      "blocks": 4,
+      "background_claims": 4,
+      "where": "introduction.md §Background; trace.md › claims of block background"
+    },
+    "分得清 / grouping": {
+      "groups": 2,
+      "notes_per_work": 4,
+      "where": "introduction.md related-work comparison table"
+    },
+    "说得实 / gap and assertions": {
+      "gap_derived_from": 5,
+      "author_judgments": 1,
+      "where": "introduction.md §Gap; human-review.md"
+    },
+    "对得上 / contributions and citations": {
+      "contributions": 3,
+      "claims_in_prose": 11,
+      "claims_traced": 11,
+      "where": "introduction.md contribution table; trace.md"
+    }
+  },
+  "library": {
+    "source": "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\intro\\examples\\input\\library.json",
+    "entries": 5,
+    "with_abstract": 4,
+    "with_year": 5,
+    "with_authors": 5,
+    "unreadable": []
+  },
+  "sources": [
+    {
+      "file": "case material",
+      "locator_scheme": "citation key + section/page/figure locator; contribution -> evidence table"
+    }
+  ],
+  "uncertainties": [
+    "Whether the 2025 survey covers preprints is not stated in the supplied material."
+  ],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example",
+      "note": "shown only to demonstrate the ledger shape"
+    }
+  ],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  }
+}

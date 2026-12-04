@@ -1,0 +1,54 @@
+{
+  "entries": [
+    {
+      "key": "chen2016",
+      "title": "Kernel smoothing, an earlier estimator",
+      "authors": [
+        "Chen, L."
+      ],
+      "year": "2016",
+      "abstract": "The earlier estimator is stable above 40 cases but has never been run below that.",
+      "venue": "Journal of Synthetic Methods"
+    },
+    {
+      "key": "chen2019",
+      "title": "Kernel smoothing for small cohorts",
+      "authors": [
+        "Chen, L."
+      ],
+      "year": "2019",
+      "abstract": "Kernel smoothing is accurate for cohorts above thirty cases and degrades quickly below that threshold in our single-domain evaluation.",
+      "venue": "Proc. Synthetic ML"
+    },
+    {
+      "key": "duan2019",
+      "title": "Graph propagation at scale",
+      "authors": [
+        "Duan, R."
+      ],
+      "year": "2019",
+      "abstract": "Propagation is accurate on large graphs but needs quadratic memory.",
+      "venue": "Graph Learning Review"
+    },
+    {
+      "key": "duan2021",
+      "title": "Sparse propagation for mid-size graphs",
+      "authors": [
+        "Duan, R."
+      ],
+      "year": "2021",
+      "abstract": "Sparse propagation halves the memory but stays above ten thousand nodes.",
+      "venue": "Proc. Graph Systems"
+    },
+    {
+      "key": "ferro2025",
+      "title": "Small-cohort benchmarks, a survey",
+      "authors": [
+        "Ferro, M."
+      ],
+      "year": "2025",
+      "must_cite": true,
+      "venue": "Annual Survey of Small-Sample Learning"
+    }
+  ]
+}
