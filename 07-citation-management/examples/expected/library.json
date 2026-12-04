@@ -1,0 +1,70 @@
+{
+  "entries": [
+    {
+      "key": "zhang2020yield",
+      "type": "article",
+      "title": "A 12% yield gain for the same reaction",
+      "authors": [
+        "Zhang, San"
+      ],
+      "year": "2020",
+      "journal": "Journal of Synthetic Fixtures",
+      "volume": "4",
+      "issue": "",
+      "pages": "11-19",
+      "doi": "10.1000/fixture-a",
+      "url": "",
+      "publisher": "",
+      "abstract": "",
+      "keywords": [],
+      "language": "",
+      "source_format": "ris",
+      "raw_locator": "line 1"
+    },
+    {
+      "key": "li2021medieval",
+      "type": "article",
+      "title": "Medieval poetry and its metre",
+      "authors": [
+        "Li, Si"
+      ],
+      "year": "2021",
+      "journal": "Journal of Synthetic Fixtures",
+      "volume": "5",
+      "issue": "",
+      "pages": "21-29",
+      "doi": "10.1000/fixture-b",
+      "url": "",
+      "publisher": "",
+      "abstract": "",
+      "keywords": [],
+      "language": "",
+      "source_format": "ris",
+      "raw_locator": "line 12"
+    },
+    {
+      "key": "zhang2020percent",
+      "type": "article",
+      "title": "A 12 percent yield gain for the same reaction",
+      "authors": [
+        "Zhang, San"
+      ],
+      "year": "2020",
+      "journal": "J Synthetic Fixtures",
+      "volume": "4",
+      "issue": "",
+      "pages": "11-19",
+      "doi": "10.1000/fixture-a",
+      "url": "",
+      "publisher": "",
+      "abstract": "",
+      "keywords": [],
+      "language": "",
+      "source_format": "ris",
+      "raw_locator": "line 23"
+    }
+  ],
+  "source": "library-ris.txt",
+  "format": "ris",
+  "parse_warnings": []
+}

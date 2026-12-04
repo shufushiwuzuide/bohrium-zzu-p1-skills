@@ -1,0 +1,39 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "success",
+  "summary": {
+    "nodes": 5,
+    "edges": 3,
+    "queries": 3,
+    "answerable_queries": 2,
+    "source_sha256": "multi",
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "result": {
+    "graph_jsonl": "graph.jsonl",
+    "graph_cypher": "graph.cypher",
+    "graph_json": "graph.json",
+    "query_results": "query-results.json",
+    "qa_file": "qa.json"
+  },
+  "sources": [
+    {
+      "file": "primary+secondary",
+      "sha256": "multi",
+      "locator_scheme": "page + paragraph id (pNNNN-bNNN) with verbatim quote on every node and edge"
+    }
+  ],
+  "uncertainties": [],
+  "limitations": [
+    "Only relations with a quoted sentence are asserted; absence of an edge is not evidence of absence.",
+    "Alias merges are declared with a basis, but the merge decision still needs expert confirmation."
+  ],
+  "change_records": [],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  }
+}

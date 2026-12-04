@@ -1,0 +1,144 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "paper_card": {
+    "title": "Synthetic example paper",
+    "research_question": {
+      "status": "not_reported",
+      "reason": "the abstract states a measurement but no explicit question; searched abstract and results"
+    },
+    "data": "Held-out split of 1,000 synthetic rows, seed 1234.",
+    "methods": "12-layer encoder compared against a linear baseline.",
+    "key_findings": "A 2.5% gain that was not statistically significant; accuracy 91.4%.",
+    "limitations": "Only one seeded split was evaluated, so the variance of the gain is unknown.",
+    "data_anchors": [
+      {
+        "paragraph_id": "p0001-b002",
+        "quote": "held-out split of 1,000 rows",
+        "page": 1
+      }
+    ],
+    "key_findings_anchors": [
+      {
+        "paragraph_id": "p0001-b002",
+        "quote": "2.5% gain",
+        "page": 1
+      },
+      {
+        "paragraph_id": "p0001-b004",
+        "quote": "Accuracy reached 91.4% on the same split",
+        "page": 1
+      }
+    ]
+  },
+  "section_summaries": [
+    {
+      "section": "s01",
+      "title": "Abstract",
+      "summary": "States the measured gain and that it was not significant."
+    },
+    {
+      "section": "s02",
+      "title": "Results",
+      "summary": "Reports the accuracy reached on the same split."
+    }
+  ],
+  "notes": [
+    {
+      "id": "n001",
+      "section": "s01",
+      "kind": "finding",
+      "text": "A 2.5% gain on a 1,000-row held-out split (seed 1234) was not statistically significant.",
+      "keywords": [
+        "gain",
+        "significance",
+        "split"
+      ],
+      "conditions": [
+        "held-out split",
+        "1,000 rows",
+        "seed 1234"
+      ],
+      "anchors": [
+        {
+          "kind": "text",
+          "paragraph_id": "p0001-b002",
+          "quote": "2.5% gain on a held-out split of 1,000 rows (seed 1234)",
+          "page": 1
+        }
+      ],
+      "confidence": "reported"
+    },
+    {
+      "id": "n002",
+      "section": "s02",
+      "kind": "number",
+      "text": "Accuracy reached 91.4% on the same held-out split.",
+      "keywords": [
+        "accuracy"
+      ],
+      "conditions": [
+        "same split"
+      ],
+      "anchors": [
+        {
+          "kind": "text",
+          "paragraph_id": "p0001-b004",
+          "quote": "Accuracy reached 91.4% on the same split",
+          "page": 1
+        }
+      ],
+      "confidence": "reported"
+    }
+  ],
+  "uncertainties": [
+    "The paper sets no explicit research question; the card records that as not_reported."
+  ],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example-v3",
+      "note": "adds conditions, not_reported status and the reuse index"
+    }
+  ],
+  "index": {
+    "by_keyword": {
+      "accuracy": [
+        "n002"
+      ],
+      "gain": [
+        "n001"
+      ],
+      "significance": [
+        "n001"
+      ],
+      "split": [
+        "n001"
+      ]
+    },
+    "by_section": {
+      "s01": [
+        "n001"
+      ],
+      "s02": [
+        "n002"
+      ]
+    },
+    "by_kind": {
+      "finding": [
+        "n001"
+      ],
+      "number": [
+        "n002"
+      ]
+    },
+    "by_anchor_kind": {
+      "text": [
+        "n001",
+        "n002"
+      ]
+    },
+    "note_count": 2
+  }
+}

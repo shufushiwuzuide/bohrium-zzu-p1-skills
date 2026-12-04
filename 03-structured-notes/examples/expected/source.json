@@ -1,0 +1,59 @@
+{
+  "schema": "section-notes/v1",
+  "source_file": "example.txt",
+  "source_sha256": "9069e03343635774b97ab3c7f490dd30fe40cac48ba551f63131054b714aebf1",
+  "blocks": [
+    {
+      "id": "p0001-b001",
+      "page": 1,
+      "text": "Abstract",
+      "kind": "heading",
+      "section": "s01",
+      "section_title": "Abstract",
+      "norm": "Abstract",
+      "n_numbers": [],
+      "chars": 8
+    },
+    {
+      "id": "p0001-b002",
+      "page": 1,
+      "text": "We measure a 2.5% gain on a held-out split of 1,000 rows (seed 1234), which was not significant.",
+      "kind": "body",
+      "section": "s01",
+      "section_title": "Abstract",
+      "norm": "We measure a 2.5% gain on a held-out split of 1,000 rows (seed 1234), which was not significant.",
+      "n_numbers": [
+        "1,000",
+        "1234",
+        "2.5%"
+      ],
+      "chars": 96
+    },
+    {
+      "id": "p0001-b003",
+      "page": 1,
+      "text": "Results",
+      "kind": "heading",
+      "section": "s02",
+      "section_title": "Results",
+      "norm": "Results",
+      "n_numbers": [],
+      "chars": 7
+    },
+    {
+      "id": "p0001-b004",
+      "page": 1,
+      "text": "Accuracy reached 91.4% on the same split.",
+      "kind": "body",
+      "section": "s02",
+      "section_title": "Results",
+      "norm": "Accuracy reached 91.4% on the same split.",
+      "n_numbers": [
+        "91.4%"
+      ],
+      "chars": 41
+    }
+  ],
+  "warnings": [],
+  "note": "Section boundaries follow the paper's own headings. Verify multi-column order against page images."
+}

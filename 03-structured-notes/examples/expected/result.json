@@ -1,0 +1,100 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "success",
+  "summary": {
+    "sections": 2,
+    "notes": 2,
+    "anchored_notes": 2,
+    "source_sha256": "9069e03343635774b97ab3c7f490dd30fe40cac48ba551f63131054b714aebf1",
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "result": {
+    "notes_file": "notes.md",
+    "notes_json": "notes.json",
+    "source_blocks": "source.json",
+    "qa_file": "qa.json",
+    "reuse_index": "index.md",
+    "paper_card": {
+      "title": "Synthetic example paper",
+      "research_question": {
+        "status": "not_reported",
+        "reason": "the abstract states a measurement but no explicit question; searched abstract and results"
+      },
+      "data": "Held-out split of 1,000 synthetic rows, seed 1234.",
+      "methods": "12-layer encoder compared against a linear baseline.",
+      "key_findings": "A 2.5% gain that was not statistically significant; accuracy 91.4%.",
+      "limitations": "Only one seeded split was evaluated, so the variance of the gain is unknown.",
+      "data_anchors": [
+        {
+          "paragraph_id": "p0001-b002",
+          "quote": "held-out split of 1,000 rows",
+          "page": 1
+        }
+      ],
+      "key_findings_anchors": [
+        {
+          "paragraph_id": "p0001-b002",
+          "quote": "2.5% gain",
+          "page": 1
+        },
+        {
+          "paragraph_id": "p0001-b004",
+          "quote": "Accuracy reached 91.4% on the same split",
+          "page": 1
+        }
+      ]
+    }
+  },
+  "evidence_index": {
+    "对得上 / section alignment": {
+      "sections_in_source": 2,
+      "section_summaries": 2,
+      "where": "notes.md → Section summaries; notes.json → section_summaries"
+    },
+    "留得住 / what must be kept": {
+      "card_fields": 5,
+      "not_reported_fields": 1,
+      "notes_with_conditions": 2,
+      "where": "notes.md → Paper card, and the conditions line under each finding"
+    },
+    "找得回 / anchors": {
+      "notes": 2,
+      "anchors": 2,
+      "anchor_kinds": [
+        "text"
+      ],
+      "where": "every note prints paragraph id, page and the verbatim quote; figure/table anchors also print the label"
+    },
+    "用得上 / reuse": {
+      "keywords": 4,
+      "sections_indexed": 2,
+      "where": "index.md (keyword → note ids, section → note ids, kind → note ids)"
+    }
+  },
+  "sources": [
+    {
+      "file": "example.txt",
+      "sha256": "9069e03343635774b97ab3c7f490dd30fe40cac48ba551f63131054b714aebf1",
+      "locator_scheme": "page + paragraph id (pNNNN-bNNN); section id assigned from the paper's own headings"
+    }
+  ],
+  "uncertainties": [
+    "The paper sets no explicit research question; the card records that as not_reported."
+  ],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example-v3",
+      "note": "adds conditions, not_reported status and the reuse index"
+    }
+  ],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  }
+}

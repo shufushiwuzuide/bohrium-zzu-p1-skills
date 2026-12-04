@@ -1,0 +1,139 @@
+{
+  "summary": {
+    "total": 11,
+    "unchanged": 9,
+    "changed": 1,
+    "added": 1,
+    "removed": 0
+  },
+  "changes": [
+    {
+      "kind": "number",
+      "key": "10",
+      "value": "10",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 19,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "number",
+      "key": "10",
+      "value": "10",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 35,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "number",
+      "key": "0.98",
+      "value": "0.98",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 35,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "number",
+      "key": "12",
+      "value": "12",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 36,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "number",
+      "key": "0.94",
+      "value": "0.94",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 36,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "changed",
+      "was": "0.91",
+      "basis": "Table 2 of the draft lists 0.94; 0.91 was a transcription error"
+    },
+    {
+      "kind": "number",
+      "key": "0.88",
+      "value": "0.88",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 42,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "added"
+    },
+    {
+      "kind": "citation",
+      "key": "demo2020",
+      "value": "demo2020",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 20,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "reference",
+      "key": "tab:numbers",
+      "value": "tab:numbers",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 19,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "reference",
+      "key": "eq:rate",
+      "value": "eq:rate",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 20,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "label",
+      "key": "eq:rate",
+      "value": "eq:rate",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 24,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    },
+    {
+      "kind": "label",
+      "key": "tab:numbers",
+      "value": "tab:numbers",
+      "unit": "",
+      "file": "main-edited.tex",
+      "line": 30,
+      "text": "\\documentclass[11pt]{article}\n\\usepackage{graphicx}\n\\usepackage{booktabs}\n\\usepackage{hyperref}\n\\usepackage{cleveref}\n\n\\title{A synthetic example}\n\\author{A. Author}\n\\date{2026}\n\n\\begin{document}\n\\maketitle\n\n\\begin{abstract}\nSynthetic text used only to demonstrate the workflow.\n\\end{abstract}\n\n\\section{Introduction}\nThe delay of the sensor is 10\\,ms in the reported setting, see \\cref{tab:numbers}\nand \\cref{eq:rate}. Prior work reported a similar order of magnitude \\cite{demo2020}.\n\n\\begin{equation}\nr = \\frac{n}{t}\n\\label{eq:rate}\n\\end{equation}\n\n\\begin{table}[t]\n\\centering\n\\caption{Synthetic measurements.}\n\\label{tab:numbers}\n\\begin{tabular}{lcc}\n\\toprule\nRun & Delay & Rate \\\\\n\\midrule\nA & 10 & 0.98 \\\\\nB & 12 & 0.94 \\\\\n\\bottomrule\n\\end{tabular}\n\\end{table}\n\n\\section{Conclusion}\nRun C gave 0.88 under the same setting.\n\nNothing else is concluded here.\n\\end{document}",
+      "status": "unchanged"
+    }
+  ],
+  "diff": [
+    {
+      "file": "main-edited.tex",
+      "status": "modified",
+      "lines_added": 4,
+      "lines_removed": 2
+    }
+  ],
+  "basis": {
+    "format": "lines",
+    "by_position": {
+      "main-edited.tex:36": "Table 2 of the draft lists 0.94; 0.91 was a transcription error"
+    },
+    "by_value": {},
+    "unreadable": []
+  }
+}

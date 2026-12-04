@@ -103,6 +103,37 @@ python /skills/weekly-skill/scripts/translation_qa.py validate \
 
 This detects missing translations, duplicate ids, source numeric/citation/equation-label tokens absent from target, glossary mismatches, and likely negation/hedge shifts. It is intentionally conservative: a pass does **not** prove correct meaning, PDF reading order or units; inspect those yourself. NFKC normalization is used for token comparison. Fix real errors, or explain a justified false positive in notes/change records rather than weakening the checker.
 
+### The four scored properties, as checks
+
+`scripts/bilingual.py` implements the four questions the case asks, because the token check
+above passes a translation that is wrong in every one of them:
+
+| Property | Codes | What it catches |
+| --- | --- | --- |
+| **段落全** | `block_missing_from_translation`, `block_not_in_source`, `duplicate_block_again`, `block_order_differs`, `heading_not_translated` | a paragraph dropped across a page/column break, a block translated twice, sections that drifted out of source order, a heading left in the source language. `prepare` writes `source_index`, so a block that was **deleted** is still detected |
+| **术语稳** | `glossary_term_not_used`, `term_locked_only_in_some_sections`, `recurring_term_not_in_glossary` | a glossary term rendered with an inflection (`models` vs `model`), a term locked in the body but drifting in a caption, and a domain term that recurs in ≥3 blocks yet never entered the glossary (a glossary that is written down but not enforced) |
+| **关系准** | `negation_lost`, `negation_scope_reduced`, `negation_added`, `causal_relation_flat`, `concessive_relation_flat`, `conditional_relation_flat`, `contrast_relation_flat`, `unit_dropped_in_target`, `range_marker_lost`, `comparison_direction_lost`, `claim_strength_weakened`, `claim_strength_strengthened` | negation **count** parity (double negation cannot silently become single), the four connective relations, `12 ms` losing its unit, a range losing its dash, a comparison losing its direction, and modality shifting in either direction (`may` → 必须 is an error, `must` → 可能 is an error) |
+| **可核验** | `method_unstated`, `method_unrecognised`, `untranslated_without_reason`, `source_text_missing` | every translated block names how it was produced (`glossary` / `model` / `hybrid` / `human`); a segment marked `【未译】` must give a reason |
+
+Mark an untranslated segment with the fixed marker `【未译】` plus `notes`, never with a silent
+empty target — an empty target is `missing_translation` (error), a marked one is a handoff.
+The method field is not decoration: it is what lets a reviewer decide whether a segment can be
+trusted without re-reading the source.
+
+`finalize` additionally writes `terminology.md`, which answers the rubric's 术语稳 and 段落全
+questions with numbers rather than a claim:
+
+- **术语稳** — for every glossary term, how many blocks contain it, which zones (title /
+abstract / body / caption / conclusion) the approved rendering actually reaches, and every
+block where a competing rendering appears. A term used consistently everywhere is reported as
+`consistent`; a term rendered two ways is reported as `drift` with the offending block ids.
+- **段落全** — duplicate block ids, sections whose blocks are not contiguous (a dropped span
+across a page or column break), and targets that are still mostly source text or carry a
+`[待核]` marker without a stated reason.
+
+A drift finding is an error, not a warning: the rubric asks that the glossary be *executed*,
+not merely written down. Fix the block, or record why the deviation is deliberate.
+
 Then read `references/quality-checklist.md` and perform a separate semantic audit against original page images/text. Verify title, all requested sections, captions/table headers, formulas, citations, terminology and every task answer. Any answer must cite page + block id (or precise field/equation/table location), distinguish `not reported`, `cannot determine`, `source conflict`, and `tool failure`, and never fill gaps with common knowledge.
 
 For an independent self-check, run:
@@ -111,7 +142,9 @@ For an independent self-check, run:
 python /skills/weekly-skill/scripts/translation_qa.py selftest
 ```
 
-The selftest uses synthetic tokens only; it is not an official case, benchmark or quality score.
+The selftest uses synthetic tokens only; it is not an official case, benchmark or quality score. It now covers eleven assertions: token retention, negation, glossary matching, block
+completeness (a dropped block), block order, duplicate blocks, relation preservation (causal and
+concessive), unit retention, the method basis, the untranslated marker, and claim strength.
 
 ## 6. Package editable, reviewable outputs
 
@@ -152,6 +185,34 @@ Return a concise final response naming status, primary files, coverage, remainin
 - Incomplete due to budget: save all completed blocks and a continuation ledger with next block id; do not summarize untranslated sections as if translated.
 - Source contradiction or unreported item: quote/locate both evidence positions or say not reported; do not resolve by speculation.
 - Language mixed or outside requested pair: preserve identifiers, translate only requested portions, and note unsupported language rather than guessing.
+
+## Minimal usage example (illustrative only)
+
+A recorded example lives in `examples/`: a synthetic two-sentence abstract, a two-term glossary,
+the exact commands, and the output they produce. It is **not** a case result — the platform
+supplies the real papers.
+
+```bash
+python scripts/translation_qa.py prepare examples/input/example.txt --out /app/work/example.json
+# fill target/notes for each block
+python scripts/translation_qa.py finalize /app/work/example.json \
+  --glossary examples/input/glossary.json \
+  --case-id EXAMPLE-NOT-A-CASE --outdir /app/work/example-output --status success
+```
+
+示意输出（示例，非正式案例结果），from `examples/expected/terminology.md`:
+
+```markdown
+- terms checked: 2
+- consistent everywhere: 2
+- with drift: 0
+- consistency rate: 100.0%
+
+| source term | approved | occurrences | zones covered | verdict |
+| --- | --- | --- | --- | --- |
+| molecular docking | 分子对接 | 1 | body | consistent |
+| binding affinity | 结合亲和力 | 1 | body | consistent |
+```
 
 ## Minimal usage example (illustrative only)
 

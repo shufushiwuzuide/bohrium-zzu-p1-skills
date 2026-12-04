@@ -1,0 +1,265 @@
+{
+  "schema": "doc-parse/v1",
+  "running_heads_removed": [],
+  "source_file": "formula.pdf",
+  "source_sha256": "55f002b80732f25bcd61ec66830727550f32a2fd6b1378d034fefd0292a7918f",
+  "page_count": 1,
+  "pages_in_scope": [
+    1
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "status": "extracted",
+      "layout": {
+        "mode": "double",
+        "bands": [
+          [
+            50.0,
+            225.6
+          ],
+          [
+            160.0,
+            343.4
+          ]
+        ],
+        "gutter": [
+          167.3,
+          251.7
+        ],
+        "spanning": [
+          "i\n = alpha × t\n(2)\n"
+        ]
+      },
+      "blocks": [
+        {
+          "id": "p0001-b001",
+          "page": 1,
+          "kind": "heading",
+          "section": "s01",
+          "section_title": "3. Method",
+          "text": "3. Method",
+          "bbox": [
+            50.0,
+            46.0,
+            107.8,
+            63.9
+          ]
+        },
+        {
+          "id": "p0001-b002",
+          "page": 1,
+          "kind": "body",
+          "section": "s01",
+          "section_title": "3. Method",
+          "text": "E = mc",
+          "bbox": [
+            150.0,
+            98.2,
+            184.5,
+            113.3
+          ]
+        },
+        {
+          "id": "p0001-b003",
+          "page": 1,
+          "kind": "equation",
+          "section": "s01",
+          "section_title": "3. Method",
+          "text": "2\n(1)",
+          "bbox": [
+            210.0,
+            96.5,
+            343.4,
+            113.3
+          ],
+          "equation_number": "1"
+        },
+        {
+          "id": "p0001-b004",
+          "page": 1,
+          "kind": "equation",
+          "section": "s01",
+          "section_title": "3. Method",
+          "text": "i\n = alpha × t\n(2)",
+          "bbox": [
+            160.0,
+            138.2,
+            343.4,
+            158.1
+          ],
+          "equation_number": "2"
+        },
+        {
+          "id": "p0001-b005",
+          "page": 1,
+          "kind": "body",
+          "section": "s01",
+          "section_title": "3. Method",
+          "text": "r",
+          "bbox": [
+            150.0,
+            138.2,
+            153.7,
+            153.3
+          ]
+        },
+        {
+          "id": "p0001-b006",
+          "page": 1,
+          "kind": "body",
+          "section": "s01",
+          "section_title": "3. Method",
+          "text": "Text after the equation with a value of 2.5%.",
+          "bbox": [
+            50.0,
+            190.3,
+            225.6,
+            202.7
+          ]
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "id": "p0001-b001",
+      "page": 1,
+      "kind": "heading",
+      "section": "s01",
+      "section_title": "3. Method",
+      "text": "3. Method",
+      "bbox": [
+        50.0,
+        46.0,
+        107.8,
+        63.9
+      ]
+    },
+    {
+      "id": "p0001-b002",
+      "page": 1,
+      "kind": "body",
+      "section": "s01",
+      "section_title": "3. Method",
+      "text": "E = mc",
+      "bbox": [
+        150.0,
+        98.2,
+        184.5,
+        113.3
+      ]
+    },
+    {
+      "id": "p0001-b003",
+      "page": 1,
+      "kind": "equation",
+      "section": "s01",
+      "section_title": "3. Method",
+      "text": "2\n(1)",
+      "bbox": [
+        210.0,
+        96.5,
+        343.4,
+        113.3
+      ],
+      "equation_number": "1"
+    },
+    {
+      "id": "p0001-b004",
+      "page": 1,
+      "kind": "equation",
+      "section": "s01",
+      "section_title": "3. Method",
+      "text": "i\n = alpha × t\n(2)",
+      "bbox": [
+        160.0,
+        138.2,
+        343.4,
+        158.1
+      ],
+      "equation_number": "2"
+    },
+    {
+      "id": "p0001-b005",
+      "page": 1,
+      "kind": "body",
+      "section": "s01",
+      "section_title": "3. Method",
+      "text": "r",
+      "bbox": [
+        150.0,
+        138.2,
+        153.7,
+        153.3
+      ]
+    },
+    {
+      "id": "p0001-b006",
+      "page": 1,
+      "kind": "body",
+      "section": "s01",
+      "section_title": "3. Method",
+      "text": "Text after the equation with a value of 2.5%.",
+      "bbox": [
+        50.0,
+        190.3,
+        225.6,
+        202.7
+      ]
+    }
+  ],
+  "warnings": [],
+  "extraction_method": "pymupdf-blocks (per-block bbox available)",
+  "page_tables": [],
+  "page_formulas": [
+    {
+      "page": 1,
+      "formulas": [
+        {
+          "original": "E = mc2(1)",
+          "recovered": "E = mc^{2}",
+          "scripts": {
+            "sup": 1,
+            "sub": 0
+          },
+          "symbols": [],
+          "equation_number": "1",
+          "flags_used": [
+            "baseline_shift"
+          ],
+          "review": [],
+          "bbox": [
+            150.0,
+            96.4749984741211,
+            343.4419860839844,
+            113.28900146484375
+          ]
+        },
+        {
+          "original": "ri = alpha × t(2)",
+          "recovered": "r_{i} = alpha × t",
+          "scripts": {
+            "sup": 0,
+            "sub": 1
+          },
+          "symbols": [
+            "×"
+          ],
+          "equation_number": "2",
+          "flags_used": [
+            "baseline_shift"
+          ],
+          "review": [],
+          "bbox": [
+            150.0,
+            138.1750030517578,
+            343.4419860839844,
+            158.09300231933594
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "Reading order is a hypothesis from geometry; verify against page images before quoting."
+}

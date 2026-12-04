@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\title{A synthetic example}
+\author{A. Author}
+\date{2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Synthetic text used only to demonstrate the workflow.
+\end{abstract}
+
+\section{Introduction}
+The delay of the sensor is 10\,ms in the reported setting, see \cref{tab:numbers}
+and \cref{eq:rate}. Prior work reported a similar order of magnitude \cite{demo2020}.
+
+\begin{equation}
+r = \frac{n}{t}
+\label{eq:rate}
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Synthetic measurements.}
+\label{tab:numbers}
+\begin{tabular}{lcc}
+\toprule
+Run & Delay & Rate \\
+\midrule
+A & 10 & 0.98 \\
+B & 12 & 0.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Conclusion}
+Nothing is concluded here.
+\end{document}

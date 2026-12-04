@@ -1,0 +1,61 @@
+{
+ "case_id":"EXAMPLE-NOT-A-CASE",
+ "title":"Methods and experiments",
+ "setup":{
+  "train":{"device":"cuda:0","optimizer":"adamw","batch_size":"32","seed":"1234"},
+  "validation":{"split":"dev","seed":"1234","frequency":"every epoch"},
+  "test":{"split":"held-out","seed":"1234","frequency":"once, after training"},
+  "repeats":"1"
+ },
+ "data":[
+  {"name":"SyntheticSet","version":"v1.2","size":"1,200 samples",
+   "split_method":"seeded shuffle, seed 1234",
+   "splits":[{"name":"train","fraction":0.8,"purpose":"fit"},
+             {"name":"dev","fraction":0.1,"purpose":"model selection"},
+             {"name":"test","fraction":0.1,"purpose":"final report"}]}
+ ],
+ "steps":[
+  {"id":"s1","action":"Load the seeded 80/10/10 split from SyntheticSet v1.2",
+   "input":"dataset directory","output":"in-memory tensors","judgement":"sample count matches 1,200"},
+  {"id":"s2","action":"Train the model for 40 epochs with batch size 32",
+   "input":"train split","output":"checkpoint","judgement":"stop when dev F1 has not improved for 5 epochs"},
+  {"id":"s3","action":"Evaluate the checkpoint once on the test split",
+   "input":"checkpoint","output":"test_f1.json"}
+ ],
+ "parameters":[
+  {"name":"epochs","value":"40","unit":"epochs","source":"config.yaml:2 epochs","scope":"run 1 (total budget)"},
+  {"name":"batch_size","value":"32","unit":"samples","source":"config.yaml:3 batch_size","scope":"all runs"},
+  {"name":"learning_rate","value":"0.0003","unit":"-","source":"config.yaml:4 learning_rate","scope":"all runs"},
+  {"name":"weight_decay","value":"0.01","unit":"-","source":"config.yaml:5 weight_decay","scope":"all runs"},
+  {"name":"seed","value":"1234","unit":"-","source":"config.yaml:6 seed","scope":"all runs"}
+ ],
+ "resolved_conflicts":[
+  {"parameter":"epochs","used_source":"config.yaml:2 = 40",
+   "reason":"resume.yaml:2 = 30 is the remaining budget of a resumed run, not a different total; the section reports the total 40 and says the run was resumed once"}
+ ],
+ "baselines":[
+  {"name":"logistic regression","version":"scikit-learn 1.4.0, default settings",
+   "metric":"macro F1","statistics":"single run, no dispersion reported",
+   "budget_equal":false,
+   "notes":"not tuned; reported as a lower bound rather than a tuned competitor"}
+ ],
+ "reproducibility":{
+  "command":"python train.py --config config.yaml --epochs 40 --batch_size 32",
+  "code_version":"commit 7f3a1c9",
+  "environment":"python 3.11, torch 2.3.1, numpy 1.26.4, cuda 12.1",
+  "data_access":"internal fixture; SyntheticSet v1.2 checksum in the dataset card",
+  "seeds":"1234 for split, initialisation and dropout",
+  "hardware":"1 x A100 40GB"
+ },
+ "limitations":"Only one seeded 80/10/10 split on a single dataset, so split variance is not measured; the baseline was not tuned, so the margin is a lower bound; no ablation of the encoder block.",
+ "gaps":[
+  {"item":"whether the resumed run changed the learning-rate schedule",
+   "impact":"the total epoch count is reported but the schedule across the resume is unknown",
+   "owner":"experiment owner"},
+  {"item":"[待确认：dev split size after filtering]",
+   "impact":"the reported 1,200 samples may not be the post-filter count",
+   "owner":"author"}
+ ],
+ "uncertainties":["The baseline was run under a different tuning budget; the comparison is therefore a lower bound, stated as such in the text."],
+ "change_records":[{"version":"example","note":"synthetic material, shown to demonstrate the ledger shape"}]
+}

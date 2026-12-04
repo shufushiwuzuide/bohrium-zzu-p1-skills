@@ -1,0 +1,3 @@
+The 12-layer encoder (ENC-12) was evaluated on set C.
+
+It outperformed the linear baseline by 2.5% on set C.

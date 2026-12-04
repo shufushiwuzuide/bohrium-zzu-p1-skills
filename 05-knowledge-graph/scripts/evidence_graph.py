@@ -166,7 +166,7 @@ def check(graph: dict, source: dict) -> list[dict]:
     if graph.get("do_not_merge"):
         for pair in graph["do_not_merge"]:
             for nid in pair.get("nodes", []):
-                if nid not in nodes:
+                if str(nid) and str(nid) not in nodes:
                     issues.append(issue("error", nid, "conflict_references_unknown_node",
                                         "do_not_merge names a node that does not exist"))
             if not (pair.get("reason") or "").strip():
@@ -208,6 +208,19 @@ def check(graph: dict, source: dict) -> list[dict]:
 
     for q in graph.get("queries", []):
         issues.extend(query_issues(q, nodes))
+
+    # rubric-shaped cross-paper / locator / query checks (阅读15 输入修订)
+    try:
+        from cross_paper import check_all as cross_check
+    except ImportError:
+        from .cross_paper import check_all as cross_check
+    manifest = {"papers": []}
+    if getattr(graph, "get", None):
+        manifest = graph.get("corpus_manifest") or {"papers": []}
+    existing = {(i.get("owner"), i.get("code")) for i in issues}
+    for extra in cross_check(graph, manifest):
+        if (extra.get("owner"), extra.get("code")) not in existing:
+            issues.append(extra)
     return issues
 
 
@@ -417,16 +430,25 @@ def cmd_selftest(_args) -> int:
              "surface_forms": ["the 12-layer encoder", "ENC-12"],
              "merged_from": ["the 12-layer encoder", "ENC-12"],
              "merge_basis": "same sentence defines the abbreviation",
-             "evidence": [{"paragraph_id": "p0001-b001", "quote": "12-layer encoder"}]},
+             "evidence": [{"paragraph_id": "p0001-b001", "quote": "12-layer encoder",
+                            "source_id": "10.1000/demo"}]},
             {"id": "n2", "type": "dataset", "label": "set C", "surface_forms": ["set C"],
-             "evidence": [{"paragraph_id": "p0001-b001", "quote": "on set C"}]},
+             "evidence": [{"paragraph_id": "p0001-b001", "quote": "on set C",
+                            "source_id": "10.1000/demo"}]},
         ],
         "edges": [{"id": "e1", "source": "n1", "relation": "EVALUATES_ON", "target": "n2",
                    "conditions": ["reported in the methods paragraph"],
                    "evidence": [{"paragraph_id": "p0001-b001", "quote": "encoder, shortened to ENC-12, on set C",
-                                 "strength": "direct"}]}],
+                                 "strength": "direct", "source_id": "10.1000/demo"}]}],
         "queries": [{"id": "q1", "question": "Which dataset is ENC-12 evaluated on?",
-                     "expression": "n1 --EVALUATES_ON--> ?", "answer": "n2"}],
+                     "expression": "n1 --EVALUATES_ON--> ?", "answer": "n2"},
+                    {"id": "q2", "question": "Which model uses the encoder?",
+                     "expression": "n1 --USES--> ?", "answer": "n1"},
+                    {"id": "q3", "question": "Is the encoder compared with anything?",
+                     "expression": "n1 --COMPARED_WITH--> ?", "result": "no_match",
+                     "why": "the paragraph names no comparator"}],
+        "undetermined_relations": [],
+        "corpus_manifest": {"papers": [{"source_id": "10.1000/demo", "title": "demo"}]},
     }
     assert not [i for i in check(graph, source) if i["severity"] == "error"], check(graph, source)
     assert run_query(graph, "n1 --EVALUATES_ON--> ?")["matches"] == 1

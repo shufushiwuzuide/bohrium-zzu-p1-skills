@@ -1,0 +1,99 @@
+{
+  "case_id": "EXAMPLE-PAPER-B",
+  "status": "success",
+  "summary": {
+    "sections": 2,
+    "notes": 2,
+    "anchored_notes": 2,
+    "source_sha256": "f5facf0b52a5dc0adb5e4c02279cd69a9a451a58fc632bf11a8b2e454f235b71",
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {
+      "condition_not_in_evidence": 2
+    }
+  },
+  "result": {
+    "notes_file": "notes.md",
+    "notes_json": "notes.json",
+    "source_blocks": "source.json",
+    "qa_file": "qa.json",
+    "reuse_index": "index.md",
+    "paper_card": {
+      "title": "Synthetic example paper B",
+      "research_question": {
+        "status": "not_reported",
+        "reason": "the abstract reports a comparison but no question; searched abstract and method"
+      },
+      "data": "40 manually annotated records.",
+      "methods": "Linear baseline only; no encoder ablation.",
+      "key_findings": "A 9% gain on 40 records, without a significance test.",
+      "limitations": "The sample is two orders of magnitude smaller than the related work it cites.",
+      "data_anchors": [
+        {
+          "paragraph_id": "p0001-b002",
+          "quote": "40 manually annotated records",
+          "page": 1
+        }
+      ],
+      "key_findings_anchors": [
+        {
+          "paragraph_id": "p0001-b002",
+          "quote": "9% gain",
+          "page": 1
+        }
+      ]
+    }
+  },
+  "evidence_index": {
+    "对得上 / section alignment": {
+      "sections_in_source": 2,
+      "section_summaries": 2,
+      "where": "notes.md → Section summaries; notes.json → section_summaries"
+    },
+    "留得住 / what must be kept": {
+      "card_fields": 5,
+      "not_reported_fields": 1,
+      "notes_with_conditions": 1,
+      "where": "notes.md → Paper card, and the conditions line under each finding"
+    },
+    "找得回 / anchors": {
+      "notes": 2,
+      "anchors": 2,
+      "anchor_kinds": [
+        "text"
+      ],
+      "where": "every note prints paragraph id, page and the verbatim quote; figure/table anchors also print the label"
+    },
+    "用得上 / reuse": {
+      "keywords": 3,
+      "sections_indexed": 2,
+      "where": "index.md (keyword → note ids, section → note ids, kind → note ids)"
+    }
+  },
+  "sources": [
+    {
+      "file": "ex-b.txt",
+      "sha256": "f5facf0b52a5dc0adb5e4c02279cd69a9a451a58fc632bf11a8b2e454f235b71",
+      "locator_scheme": "page + paragraph id (pNNNN-bNNN); section id assigned from the paper's own headings"
+    }
+  ],
+  "uncertainties": [
+    "Whether the 40 records were split at all is not stated."
+  ],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example-b-v1",
+      "note": "second synthetic paper so the comparison table has two rows"
+    }
+  ],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {
+      "condition_not_in_evidence": 2
+    }
+  }
+}

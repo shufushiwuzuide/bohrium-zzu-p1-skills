@@ -1,0 +1,65 @@
+{
+  "queries": [
+    {
+      "query": "n1 --EVALUATED_ON--> ?",
+      "matches": 0,
+      "results": [],
+      "note": "Empty result means the declared graph has no such edge; it does not prove the paper never says it.",
+      "id": "q1",
+      "question": "Which dataset is ENC-12 evaluated on?"
+    },
+    {
+      "query": "n1 --OUTPERFORMS--> ?",
+      "matches": 1,
+      "results": [
+        {
+          "edge_id": "e2",
+          "target": "n3",
+          "target_label": "linear baseline",
+          "target_type": "method",
+          "conditions": [
+            "on set C",
+            "by 2.5%"
+          ],
+          "evidence": [
+            {
+              "source_id": "10.1000/primary",
+              "paragraph_id": "p0001-b002",
+              "quote": "outperformed the linear baseline by 2.5% on set C",
+              "strength": "direct"
+            }
+          ]
+        }
+      ],
+      "note": "Empty result means the declared graph has no such edge; it does not prove the paper never says it.",
+      "id": "q2",
+      "question": "What does ENC-12 outperform?"
+    },
+    {
+      "query": "n4 --TRAINED_ON--> ?",
+      "matches": 1,
+      "results": [
+        {
+          "edge_id": "e3",
+          "target": "n5",
+          "target_label": "set D",
+          "target_type": "dataset",
+          "conditions": [
+            "separate study"
+          ],
+          "evidence": [
+            {
+              "source_id": "10.1000/secondary",
+              "paragraph_id": "p0002-b001",
+              "quote": "trained on set D",
+              "strength": "direct"
+            }
+          ]
+        }
+      ],
+      "note": "Empty result means the declared graph has no such edge; it does not prove the paper never says it.",
+      "id": "q3",
+      "question": "Is the second paper's encoder trained on set C?"
+    }
+  ]
+}

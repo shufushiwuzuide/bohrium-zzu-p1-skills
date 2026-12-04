@@ -1,0 +1,47 @@
+{
+  "schema": "citation-map/v1",
+  "occurrences": [
+    {
+      "kind": "numeric",
+      "marker": "[1]",
+      "number": 1,
+      "key": "zhang2020yield",
+      "offset": 136
+    },
+    {
+      "kind": "numeric",
+      "marker": "[2]",
+      "number": 2,
+      "key": "li2021medieval",
+      "offset": 185
+    },
+    {
+      "kind": "numeric",
+      "marker": "[1]",
+      "number": 1,
+      "key": "zhang2020yield",
+      "offset": 286
+    },
+    {
+      "kind": "numeric",
+      "marker": "[2]",
+      "number": 2,
+      "key": "li2021medieval",
+      "offset": 381
+    }
+  ],
+  "unresolved": [],
+  "order": [
+    "zhang2020yield",
+    "li2021medieval"
+  ],
+  "renumbered": {
+    "zhang2020yield": 1,
+    "li2021medieval": 2
+  },
+  "uncited": [
+    "zhang2020percent"
+  ],
+  "manuscript": "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\citation\\examples\\input\\manuscript.md",
+  "library": "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\citation\\examples\\expected\\library.json"
+}

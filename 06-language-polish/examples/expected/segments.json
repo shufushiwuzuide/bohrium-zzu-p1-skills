@@ -1,0 +1,13 @@
+{
+  "schema": "polish-segments/v1",
+  "segments": [
+    {
+      "id": "s000",
+      "kind": "sentence",
+      "source": "{\"case_id\":\"EXAMPLE-NOT-A-CASE\",\"genre\":\"journal\", \"segments\":[ {\"id\":\"s001\",\"source\":\"The proposed encoder achieve a improvement of 2.5% over the baseline (Table 2).\",\"target\":\"The proposed encoder achieve a improvement of 2.5% over the baseline (Table 2).\",\"edits\":[]}, {\"id\":\"s002\",\"source\":\"It is a groundbreaking method that proves the hypothesis.\",\"target\":\"It is a groundbreaking method that proves the hypothesis.\",\"edits\":[]}, {\"id\":\"s003\",\"source\":\"Results suggest that the coder may improve accuracy.\",\"target\":\"Results suggest that the coder may improve accuracy.\",\"edits\":[]} ]}",
+      "target": "",
+      "edits": []
+    }
+  ],
+  "note": "Fill target for every segment; a sentence split across two targets uses two segments with the same source_id prefix."
+}

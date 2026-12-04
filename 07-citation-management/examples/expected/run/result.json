@@ -1,0 +1,54 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "partial",
+  "summary": {
+    "library_entries": 3,
+    "citation_occurrences": 4,
+    "renumbered": 2,
+    "uncited": 1,
+    "unresolved": 0,
+    "duplicates_resolved": 1,
+    "errors": 0,
+    "warnings": 6,
+    "by_code": {
+      "uncited_entry": 1,
+      "duplicate_reference": 1,
+      "citation_lumped_at_paragraph_end": 1,
+      "claim_without_citation": 2,
+      "citation_on_non_claim_sentence": 1,
+      "claim_citation_no_shared_term": 1
+    }
+  },
+  "result": {
+    "manuscript": "manuscript.md",
+    "reference_list": "references.md",
+    "citation_map": "citation-map.json",
+    "library": "library.json",
+    "qa_file": "qa.json"
+  },
+  "sources": [
+    {
+      "file": "manuscript.md",
+      "locator_scheme": "paragraph index + citation marker position; every occurrence is listed in citation-map.json"
+    },
+    {
+      "file": "library-ris.txt",
+      "locator_scheme": "parsed to library.json; each entry keeps its original record order"
+    }
+  ],
+  "uncertainties": [
+    "The example status is partial because the synthetic manuscript really does leave six findings: one uncited entry, one duplicate pair, one lumped citation, two uncited claims and one claim whose citation shares no term with it.",
+    "Style formatting was applied to a synthetic library only; whether the target journal's GB/T 7714 variant matches was not verified against an official template.",
+    "Whether a cited work actually supports the sentence it is attached to cannot be decided from vocabulary overlap; the checker reports the overlap, not the truth of the claim."
+  ],
+  "limitations": [
+    "This is a synthetic example, not a result for any official case.",
+    "Duplicate detection is explainable but heuristic: preprint and published versions are paired only when the recorded evidence allows it."
+  ],
+  "change_records": [
+    {
+      "version": "example-v1",
+      "note": "Produced by parse -> apply -> check on the bundled synthetic manuscript and RIS library; this result.json is the contract file the skill asks the agent to write afterwards."
+    }
+  ]
+}

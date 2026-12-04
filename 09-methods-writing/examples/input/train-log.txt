@@ -1,0 +1,4 @@
+2026-01-04 10:00 start run seed=1234 epochs=40 batch_size=32
+2026-01-04 10:41 epoch 20/40 loss=0.412 val_f1=0.881
+2026-01-04 11:22 epoch 40/40 loss=0.207 val_f1=0.912
+2026-01-04 11:23 eval: test_f1=0.904 (single held-out split)

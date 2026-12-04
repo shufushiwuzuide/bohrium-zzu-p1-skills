@@ -1,0 +1,80 @@
+{
+  "issues": [
+    {
+      "severity": "warning",
+      "owner": "zhang2020percent",
+      "code": "uncited_entry",
+      "message": "Library entry is never cited in the text"
+    },
+    {
+      "severity": "warning",
+      "owner": "zhang2020percent",
+      "code": "duplicate_reference",
+      "message": "Merged into zhang2020yield by identical DOI: DOI 10.1000/fixture-a matches exactly",
+      "details": {
+        "kept": "zhang2020yield",
+        "basis": "identical DOI",
+        "verdict": "same"
+      }
+    },
+    {
+      "severity": "warning",
+      "owner": "p002:s02",
+      "code": "citation_lumped_at_paragraph_end",
+      "message": "The only marker sits on the paragraph's last sentence while earlier sentences make claims too; each claim needs its own source, or the marker must move to the sentence it supports",
+      "details": {
+        "claim_sentences_without_citation": [
+          "The catalyst lowers the activation energy by 0.3 eV."
+        ]
+      }
+    },
+    {
+      "severity": "warning",
+      "owner": "p002:s01",
+      "code": "claim_without_citation",
+      "message": "Claim sentence (numeric) has no citation on it",
+      "details": {
+        "sentence": "The catalyst lowers the activation energy by 0.3 eV."
+      }
+    },
+    {
+      "severity": "warning",
+      "owner": "p004:s01",
+      "code": "claim_without_citation",
+      "message": "Claim sentence (numeric) has no citation on it",
+      "details": {
+        "sentence": "This paragraph states a result with no source at all: the yield rises by 7.5%."
+      }
+    },
+    {
+      "severity": "info",
+      "owner": "2",
+      "code": "citation_on_non_claim_sentence",
+      "message": "Marker is attached to a sentence with no numeric, comparative or causal claim; confirm the source belongs here and not on the next sentence",
+      "details": {
+        "marker": "[2]",
+        "sentence": "Prior work on metre is discussed elsewhere [2]."
+      }
+    },
+    {
+      "severity": "warning",
+      "owner": "zhang2020yield",
+      "code": "claim_citation_no_shared_term",
+      "message": "Cited entry and the claim it supports share no content word; either the marker is on the wrong sentence or the entry is wrong",
+      "details": {
+        "claim": "It also raises selectivity to 98% at 300 °C [1].",
+        "entry_title": "A 12% yield gain for the same reaction"
+      }
+    }
+  ],
+  "errors": 0,
+  "warnings": 6,
+  "by_code": {
+    "uncited_entry": 1,
+    "duplicate_reference": 1,
+    "citation_lumped_at_paragraph_end": 1,
+    "claim_without_citation": 2,
+    "citation_on_non_claim_sentence": 1,
+    "claim_citation_no_shared_term": 1
+  }
+}

@@ -170,7 +170,13 @@ def check(notes: dict, source: dict) -> list[dict]:
 
     card = notes.get("paper_card") or {}
     for field in CARD_FIELDS:
-        value = (card.get(field) or "").strip() if isinstance(card.get(field), str) else card.get(field)
+        raw_value = card.get(field)
+        if isinstance(raw_value, dict) and str(raw_value.get("status") or "").lower() == "not_reported":
+            # 未报告 is a legitimate record; noteindex checks that a reason is given
+            for anchor in card.get(f"{field}_anchors") or []:
+                issues.extend(anchor_issues(anchor, blocks, f"paper_card.{field}"))
+            continue
+        value = (raw_value or "").strip() if isinstance(raw_value, str) else raw_value
         if not value:
             issues.append(issue("error", "paper_card", "missing_card_field", f"Paper card field '{field}' is empty"))
         else:
@@ -215,6 +221,26 @@ def check(notes: dict, source: dict) -> list[dict]:
         if not (sec.get("summary") or "").strip():
             issues.append(issue("warning", sec.get("section"), "empty_section_summary",
                                 "Section summary is empty"))
+
+    # rubric-shaped structure checks (对得上 / 留得住 / 用得上)
+    try:
+        from structure import check_all as structure_check
+    except ImportError:
+        from .structure import check_all as structure_check
+    existing = {(i.get("owner"), i.get("code")) for i in issues}
+    for extra in structure_check(notes, source):
+        if (extra.get("owner"), extra.get("code")) not in existing:
+            issues.append(extra)
+
+    # 找得回（图表锚点）/ 留得住（前提条件）/ 未报告状态 / 用得上（索引）
+    try:
+        from noteindex import check_all as noteindex_check
+    except ImportError:
+        from .noteindex import check_all as noteindex_check
+    existing = {(i.get("owner"), i.get("code")) for i in issues}
+    for extra in noteindex_check(notes, source):
+        if (extra.get("owner"), extra.get("code")) not in existing:
+            issues.append(extra)
     return issues
 
 
@@ -267,8 +293,18 @@ def render_markdown(notes: dict, source: dict) -> str:
     card = notes.get("paper_card") or {}
     for field in CARD_FIELDS:
         value = card.get(field)
-        value = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
-        lines += [f"**{field.replace('_', ' ').title()}**", "", value or "— not reported —", ""]
+        if isinstance(value, dict):
+            status = str(value.get("status") or "").lower()
+            if status == "not_reported":
+                reason = str(value.get("reason") or "").strip()
+                rendered = "**not reported**" + (f" — {reason}" if reason else "")
+            elif status == "partial":
+                rendered = f"{value.get('value') or ''} _(partially reported)_"
+            else:
+                rendered = str(value.get("value") or "") or json.dumps(value, ensure_ascii=False)
+        else:
+            rendered = value if isinstance(value, str) else json.dumps(value, ensure_ascii=False)
+        lines += [f"**{field.replace('_', ' ').title()}**", "", rendered or "— not reported —", ""]
     if card.get("extra"):
         lines += ["**Other reported details**", "", json.dumps(card["extra"], ensure_ascii=False, indent=2), ""]
 
@@ -286,10 +322,19 @@ def render_markdown(notes: dict, source: dict) -> str:
             current = n.get("section")
             lines += [f"### Section `{current}`", ""]
         lines.append(f"- **{n.get('id')}** {n.get('text')}")
+        conditions = n.get("conditions")
+        if isinstance(conditions, str):
+            conditions = [conditions]
+        if conditions:
+            lines.append("  - holds when: " + "; ".join(str(c) for c in conditions if str(c).strip()))
         for a in n.get("anchors", []):
             loc = a.get("paragraph_id") or a.get("para_id")
             page = a.get("page")
+            kind = str(a.get("kind") or "text").lower()
+            label = a.get("label")
             where = f"{loc}" + (f" (p.{page})" if page else "")
+            if what := (f"{kind}: {label}" if label else (kind if kind != "text" else "")):
+                where += f" · {what}"
             lines.append(f"  - evidence @ `{where}`: “{a.get('quote', '')}”")
         if n.get("confidence"):
             lines.append(f"  - confidence: {n['confidence']}")
@@ -321,8 +366,10 @@ def finalize(args) -> int:
             "notes_json": "notes.json",
             "source_blocks": "source.json",
             "qa_file": "qa.json",
+            "reuse_index": "index.md",
             "paper_card": card,
         },
+        "evidence_index": _evidence_index(notes, source),
         "sources": [{
             "file": source.get("source_file"),
             "sha256": source.get("source_sha256"),
@@ -338,6 +385,13 @@ def finalize(args) -> int:
         "qa": stats,
     }
     (out / "notes.md").write_text(render_markdown(notes, source), encoding="utf-8")
+    try:
+        from noteindex import build_index, render_index
+    except ImportError:
+        from .noteindex import build_index, render_index
+    index = build_index(notes)
+    (out / "index.md").write_text(render_index(notes, index), encoding="utf-8")
+    notes["index"] = index
     write_json(out / "notes.json", notes)
     write_json(out / "source.json", source)
     write_json(out / "qa.json", {"issues": issues, **stats})
@@ -366,6 +420,17 @@ def cmd_check(args) -> int:
     return 1 if stats["errors"] else 0
 
 
+def _evidence_index(notes: dict, source: dict) -> dict:
+    try:
+        from noteindex import evidence_index
+    except ImportError:
+        from .noteindex import evidence_index
+    try:
+        return evidence_index(notes, source)
+    except Exception as exc:
+        return {"error": str(exc)}
+
+
 def cmd_selftest(_args) -> int:
     source = {
         "source_file": "synthetic.txt",
@@ -374,13 +439,30 @@ def cmd_selftest(_args) -> int:
             {"id": "p0001-b001", "page": 1, "text": "Abstract", "kind": "heading", "section": "s01", "section_title": "Abstract"},
             {"id": "p0001-b002", "page": 1, "text": "We measure a 2.5% gain on the held-out set.",
              "kind": "body", "section": "s01", "section_title": "Abstract"},
+            {"id": "p0001-b003", "page": 1, "text": "Methods", "kind": "heading", "section": "s02", "section_title": "Methods"},
+            {"id": "p0001-b004", "page": 1, "text": "We train a 12-layer encoder.",
+             "kind": "body", "section": "s02", "section_title": "Methods"},
         ],
     }
     good = {
-        "paper_card": {f: "reported" for f in CARD_FIELDS},
-        "notes": [{"id": "n1", "section": "s01", "text": "Reported gain is 2.5%.",
+        "paper_card": {
+            "title": "Synthetic",
+            "research_question": "Whether a synthetic encoder improves held-out accuracy.",
+            "data": "Held-out split of 1,000 synthetic rows, seed 1234.",
+            "methods": "12-layer encoder versus a linear baseline.",
+            "key_findings": "A 2.5% gain that was not significant.",
+            "limitations": "Only one seeded split was evaluated, so variance is unknown.",
+        },
+        "notes": [{"id": "n1", "section": "s01", "kind": "finding",
+                   "text": "The gain is 2.5% on the held-out set and was not significant (n=1000, seed 1234).",
+                   "keywords": ["gain", "significance"],
                    "anchors": [{"paragraph_id": "p0001-b002", "quote": "a 2.5% gain", "page": 1}]}],
-        "section_summaries": [{"section": "s01", "summary": "Synthetic summary."}],
+        "section_summaries": [{"section": "s01",
+                                "summary": "States the question, the measured gain and its lack of "
+                                           "statistical significance, which sets up the analysis that follows."},
+                               {"section": "s02",
+                                "summary": "Describes the 12-layer encoder used to produce the result "
+                                           "reported above, so the following analysis can be attributed to it."}],
     }
     assert not [i for i in check(good, source) if i["severity"] == "error"], check(good, source)
 
@@ -397,8 +479,127 @@ def cmd_selftest(_args) -> int:
     drifted["notes"][0]["text"] = "Reported gain is 3.5%."
     assert "number_not_in_evidence" in {i["code"] for i in check(drifted, source)}
 
-    print("selftest: PASS (verbatim quote, fabricated anchor, number drift)")
+    reordered = json.loads(json.dumps(good))
+    reordered["section_summaries"].append({"section": "s02", "summary": "x" * 50})
+    reordered["section_summaries"].reverse()
+    assert "section_order_mismatch" in {i["code"] for i in check(reordered, source)}
+
+    no_condition = json.loads(json.dumps(good))
+    no_condition["notes"][0]["text"] = "Accuracy reached 91.4%."
+    assert "finding_without_condition" in {i["code"] for i in check(no_condition, source)}
+
+    # --- 图表锚点 / 前提条件 / 索引（noteindex.py）
+    try:
+        from noteindex import build_index, check_all as index_check
+    except ImportError:
+        from .noteindex import build_index, check_all as index_check
+
+    try:
+        from compare import build_compare, check_compare as compare_check, render_compare
+    except ImportError:
+        from .compare import build_compare, check_compare as compare_check, render_compare
+
+    src_ix = {"blocks": [
+        {"id": "b1", "section": "s01", "kind": "caption", "text": "Table 2. Accuracy by split.",
+         "caption_label": "table 2"},
+        {"id": "b2", "section": "s01", "kind": "body",
+         "text": "Accuracy reached 91.4% on the held-out split."},
+    ]}
+    notes_ix = {
+        "paper_card": {"research_question": {"status": "not_reported", "reason": "searched abstract"},
+                       "data": "split", "methods": "encoder", "key_findings": "91.4%",
+                       "limitations": "one split"},
+        "section_summaries": [{"section": "s01", "summary": "reports accuracy"}],
+        "notes": [
+            {"id": "n001", "section": "s01", "kind": "finding", "text": "Accuracy 91.4%",
+             "keywords": ["accuracy"], "conditions": ["held-out split"],
+             "anchors": [{"kind": "table", "label": "Table 2", "page": 3,
+                          "paragraph_id": "b1", "quote": "Accuracy by split"}]},
+            {"id": "n002", "section": "s01", "kind": "finding", "text": "A 3% gain",
+             "keywords": ["gain"],
+             "anchors": [{"kind": "figure", "label": "Figure 9", "page": 4,
+                          "paragraph_id": "b2", "quote": "91.4%"}]},
+        ],
+    }
+    codes_ix = {i["code"] for i in index_check(notes_ix, src_ix)}
+    assert "figure_label_not_in_source" in codes_ix, codes_ix
+    assert "finding_without_conditions" in codes_ix, codes_ix
+    assert "table_label_not_in_source" not in codes_ix, codes_ix
+    index = build_index(notes_ix)
+    assert index["by_keyword"]["accuracy"] == ["n001"], index
+    assert index["by_section"]["s01"] == ["n001", "n002"], index
+    assert index["by_anchor_kind"].get("table") == ["n001"], index
+
+    paper_a = {"case_id": "paper-a", "paper_card": {
+        "research_question": "Does the encoder help?", "data": "1,000 rows", "methods": "encoder",
+        "key_findings": "2.5% gain", "limitations": "one split"},
+        "notes": [{"id": "n001", "section": "s01", "kind": "finding",
+                   "text": "A gain of 2.5% was not significant.", "conditions": ["1,000 rows"]},
+                  {"id": "n002", "section": "s02", "kind": "number",
+                   "text": "Accuracy reached 91.4% on the test set.", "conditions": ["test set"]}]}
+    paper_b = {"case_id": "paper-b", "paper_card": {
+        "research_question": {"status": "not_reported", "reason": "searched abstract"},
+        "data": "40 rows", "methods": "linear", "key_findings": "9% gain", "limitations": "tiny"},
+        "notes": [{"id": "n001", "section": "s01", "kind": "finding",
+                   "text": "A 9% gain on 40 rows.", "conditions": ["40 rows"]},
+                  {"id": "n002", "section": "s02", "kind": "number",
+                   "text": "Accuracy reached 120 cases."}]}
+    comp = build_compare([paper_a, paper_b])
+    comp_codes = {i["code"] for i in compare_check(comp)}
+    assert "unit_mismatch" in comp_codes, comp_codes          # % vs cases is not one quantity
+    assert "metric_without_condition" in comp_codes, comp_codes
+    fix_comp = {row["metric"]: row for row in comp["papers"][0]["metrics"]}
+    assert fix_comp["gain"]["value"] == "2.5", fix_comp   # "a 2.5% gain" keeps its name
+    rendered_comp = render_compare(comp)
+    assert "**not reported** — searched abstract" in rendered_comp
+    assert "40 rows" in rendered_comp
+    assert "single_paper" in {i["code"] for i in compare_check(build_compare([paper_a]))}
+
+    print("selftest: PASS (verbatim quote, fabricated anchor, number drift, section order, "
+          "finding without condition, figure/table anchor kinds, reuse index, "
+          "cross-paper comparison and unit mismatch)")
     return 0
+
+
+def cmd_compare(args) -> int:
+    """用得上（可比较）: put the fixed papers side by side on the same rows."""
+    try:
+        from compare import build_compare, check_compare, render_compare
+    except ImportError:
+        from .compare import build_compare, check_compare, render_compare
+
+    notes_list = [load_notes(Path(p)) for p in args.notes]
+    comparison = build_compare(notes_list)
+    issues = check_compare(comparison)
+    out = Path(args.outdir)
+    out.mkdir(parents=True, exist_ok=True)
+    single = len(comparison["papers"]) < 2 and not args.allow_single
+    if single:
+        # A one-column "comparison" is noise in the reviewer's output folder; say so and stop.
+        print(json.dumps({"outdir": str(out), "status": "skipped",
+                          "reason": "single_paper",
+                          "hint": "pass --allow-single to write the table anyway",
+                          "papers": 1}, ensure_ascii=False))
+        return 0
+    (out / "compare.md").write_text(render_compare(comparison), encoding="utf-8")
+    write_json(out / "compare.json", {
+        "papers": [{k: v for k, v in p.items() if k != "rows"} | {
+            "rows": {label: {"cell": cell, "status": status}
+                     for label, (cell, status) in p["rows"].items()}}
+            for p in comparison["papers"]],
+        "by_metric": comparison["by_metric"],
+        "issues": issues,
+    })
+    errors = [i for i in issues if i["severity"] == "error"]
+    warnings = [i for i in issues if i["severity"] == "warning"]
+    summary = {"outdir": str(out), "status": "success" if not errors else "partial",
+               "errors": len(errors), "warnings": len(warnings),
+               "papers": len(comparison["papers"]),
+               "by_code": {}}
+    for i in issues:
+        summary["by_code"][i["code"]] = summary["by_code"].get(i["code"], 0) + 1
+    print(json.dumps(summary, ensure_ascii=False))
+    return 0 if not errors else 1
 
 
 def main() -> int:
@@ -411,6 +612,12 @@ def main() -> int:
     c = sub.add_parser("check", help="Verify note anchors and paper-card fields")
     c.add_argument("notes"); c.add_argument("--source", required=True)
     c.add_argument("--out", required=True); c.set_defaults(func=cmd_check)
+
+    k = sub.add_parser("compare", help="Put several papers side by side (compare.md)")
+    k.add_argument("notes", nargs="+"); k.add_argument("--outdir", required=True)
+    k.add_argument("--allow-single", action="store_true",
+                   help="Write the table even when only one paper is given")
+    k.set_defaults(func=cmd_compare)
 
     f = sub.add_parser("finalize", help="Write notes.md, result.json, qa.json")
     f.add_argument("notes"); f.add_argument("--source", required=True)

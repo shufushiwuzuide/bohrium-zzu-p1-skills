@@ -1,0 +1,49 @@
+{
+  "issues": [
+    {
+      "severity": "warning",
+      "owner": "s001",
+      "code": "a_an_mismatch",
+      "message": "Possible grammar fault: article does not agree with the following sound",
+      "details": {
+        "matched": "a improvement"
+      }
+    },
+    {
+      "severity": "warning",
+      "owner": "s002",
+      "code": "register_promotional",
+      "message": "promotional adjective; report the measured result instead",
+      "details": {
+        "matched": "groundbreaking"
+      }
+    },
+    {
+      "severity": "warning",
+      "owner": "s002",
+      "code": "register_absolute",
+      "message": "absolute claim; a hedged or scoped statement is usually what the data supports",
+      "details": {
+        "matched": "proves"
+      }
+    },
+    {
+      "severity": "error",
+      "owner": "s003",
+      "code": "terminology_variant_used",
+      "message": "'coder' is a rejected variant; use 'encoder'",
+      "details": {
+        "approved": "encoder",
+        "used": "coder"
+      }
+    }
+  ],
+  "errors": 1,
+  "warnings": 3,
+  "by_code": {
+    "a_an_mismatch": 1,
+    "register_promotional": 1,
+    "register_absolute": 1,
+    "terminology_variant_used": 1
+  }
+}

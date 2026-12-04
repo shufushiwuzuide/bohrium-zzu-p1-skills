@@ -1,0 +1,11 @@
+1 Introduction
+
+This synthetic paragraph exists only to exercise the parser. It is not taken from any paper.
+
+Table 1. Synthetic parameters.
+
+Parameter  Value  Unit
+Epochs  40  -
+Batch size  32  samples
+
+L = \alpha_{i} \times \sum_{j} x^{2}   (3)

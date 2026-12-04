@@ -1,0 +1,45 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "partial",
+  "summary": {
+    "assertions": 3,
+    "with_direct_evidence": 3,
+    "source_sha256": "69d55c4b79863fbcf1c6bf39d2ec42aca092c0f0f0b2062b277366aceb3a0f8f",
+    "errors": 0,
+    "warnings": 2,
+    "by_code": {
+      "vocabulary_not_declared": 1,
+      "field_dictionary_missing": 1
+    }
+  },
+  "result": {
+    "assertions_json": "nanopub.json",
+    "trig": "assertions.trig",
+    "tsv": "assertions.tsv",
+    "qa_file": "qa.json"
+  },
+  "sources": [
+    {
+      "file": "example.txt",
+      "sha256": "69d55c4b79863fbcf1c6bf39d2ec42aca092c0f0f0b2062b277366aceb3a0f8f",
+      "locator_scheme": "page + paragraph id (pNNNN-bNNN) with a verbatim quote"
+    }
+  ],
+  "uncertainties": [
+    "Export should declare the relation vocabulary so a downstream reader does not have to guess the allowed values",
+    "Export should carry a field dictionary (读得懂): names, types and meaning of every field"
+  ],
+  "limitations": [
+    "Verbatim quote and vocabulary checks are mechanical; whether a quote entails the claim still needs review.",
+    "Linearly serialized formulae and subscript/superscript loss can change a numeric claim; check the original typesetting."
+  ],
+  "change_records": [],
+  "qa": {
+    "errors": 0,
+    "warnings": 2,
+    "by_code": {
+      "vocabulary_not_declared": 1,
+      "field_dictionary_missing": 1
+    }
+  }
+}

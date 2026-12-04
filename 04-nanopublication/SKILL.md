@@ -115,9 +115,9 @@ python /skills/weekly-skill/scripts/nanopub.py export \
   --case-id "$CASE_ID" --outdir /app/output --status success
 ```
 
-- `assertions.trig` — one named graph per assertion, provenance graph per source; parseable
-  by any TriG reader without extra prefixes.
+- `assertions.trig` — one named graph per assertion, provenance graph per source, **plus a declared relation vocabulary graph**; parseable by any TriG reader without extra prefixes.
 - `assertions.tsv` — flat table for spreadsheets and quick diffing.
+- `field-dictionary.json` — names, meaning and allowed values for every exported field.
 - `nanopub.json` — the editable ledger.
 - `qa.json`, `result.json` — checker findings, honest status, sources, uncertainties.
 

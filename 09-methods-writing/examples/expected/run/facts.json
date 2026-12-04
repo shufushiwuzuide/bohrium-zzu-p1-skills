@@ -1,0 +1,177 @@
+{
+  "schema": "methods-audit/v1",
+  "facts": [
+    {
+      "file": "config.yaml",
+      "line": 1,
+      "key": "model",
+      "value": "resnet18",
+      "numeric": []
+    },
+    {
+      "file": "config.yaml",
+      "line": 2,
+      "key": "epochs",
+      "value": "40",
+      "numeric": [
+        "40"
+      ]
+    },
+    {
+      "file": "config.yaml",
+      "line": 3,
+      "key": "batch_size",
+      "value": "32",
+      "numeric": [
+        "32"
+      ]
+    },
+    {
+      "file": "config.yaml",
+      "line": 4,
+      "key": "learning_rate",
+      "value": "0.0003",
+      "numeric": [
+        "0.0003"
+      ]
+    },
+    {
+      "file": "config.yaml",
+      "line": 5,
+      "key": "weight_decay",
+      "value": "0.01",
+      "numeric": [
+        "0.01"
+      ]
+    },
+    {
+      "file": "config.yaml",
+      "line": 6,
+      "key": "seed",
+      "value": "1234",
+      "numeric": [
+        "1234"
+      ]
+    },
+    {
+      "file": "config.yaml",
+      "line": 7,
+      "key": "optimizer",
+      "value": "adamw",
+      "numeric": []
+    },
+    {
+      "file": "config.yaml",
+      "line": 8,
+      "key": "device",
+      "value": "cuda:0",
+      "numeric": [
+        "0"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 2,
+      "key": "name",
+      "value": "SyntheticSet",
+      "numeric": []
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 3,
+      "key": "version",
+      "value": "v1.2",
+      "numeric": []
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 4,
+      "key": "samples",
+      "value": "1200",
+      "numeric": [
+        "1200"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 5,
+      "key": "train_fraction",
+      "value": "0.8",
+      "numeric": [
+        "0.8"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 6,
+      "key": "dev_fraction",
+      "value": "0.1",
+      "numeric": [
+        "0.1"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 7,
+      "key": "test_fraction",
+      "value": "0.1",
+      "numeric": [
+        "0.1"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 8,
+      "key": "prototype_filter_kept",
+      "value": "1187",
+      "numeric": [
+        "1187"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 9,
+      "key": "split_seed",
+      "value": "1234",
+      "numeric": [
+        "1234"
+      ]
+    },
+    {
+      "file": "dataset-card.md",
+      "line": 10,
+      "key": "early_stop_patience",
+      "value": "5",
+      "numeric": [
+        "5"
+      ]
+    },
+    {
+      "file": "resume.yaml",
+      "line": 2,
+      "key": "epochs",
+      "value": "30",
+      "numeric": [
+        "30"
+      ]
+    },
+    {
+      "file": "resume.yaml",
+      "line": 3,
+      "key": "batch_size",
+      "value": "32",
+      "numeric": [
+        "32"
+      ]
+    },
+    {
+      "file": "resume.yaml",
+      "line": 4,
+      "key": "seed",
+      "value": "1234",
+      "numeric": [
+        "1234"
+      ]
+    }
+  ]
+}

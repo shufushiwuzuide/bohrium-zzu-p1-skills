@@ -1,0 +1,57 @@
+<urn:nanopub:a001> {
+  <urn:nanopub:assertion/a001> <urn:nanopub:v#subject>   "Model A" .
+  <urn:nanopub:assertion/a001> <urn:nanopub:v#relation> "OUTPERFORMS" .
+  <urn:nanopub:assertion/a001> <urn:nanopub:v#object>   "Model B" .
+  <urn:nanopub:assertion/a001> <urn:nanopub:v#text>     "Model A outperforms Model B by 2.5% on set C." .
+  <urn:nanopub:assertion/a001> <urn:nanopub:v#evidence> "outperforms Model B by 2.5% on set C" .
+  <urn:nanopub:assertion/a001> <urn:nanopub:v#evidenceAt> "10.1000/example#p0001-b001" .
+  <urn:nanopub:a001> <urn:nanopub:v#assertion> <urn:nanopub:assertion/a001> .
+  <urn:nanopub:a001> <urn:nanopub:v#source> <urn:nanopub:source/10.1000/example> .
+}
+
+<urn:nanopub:a002> {
+  <urn:nanopub:assertion/a002> <urn:nanopub:v#subject>   "the gain" .
+  <urn:nanopub:assertion/a002> <urn:nanopub:v#relation> "HAS_LIMITATION" .
+  <urn:nanopub:assertion/a002> <urn:nanopub:v#object>   "not statistically significant" .
+  <urn:nanopub:assertion/a002> <urn:nanopub:v#text>     "The observed gain was not statistically significant." .
+  <urn:nanopub:assertion/a002> <urn:nanopub:v#evidence> "the gain was not significant" .
+  <urn:nanopub:assertion/a002> <urn:nanopub:v#evidenceAt> "10.1000/example#p0001-b001" .
+  <urn:nanopub:a002> <urn:nanopub:v#assertion> <urn:nanopub:assertion/a002> .
+  <urn:nanopub:a002> <urn:nanopub:v#source> <urn:nanopub:source/10.1000/example> .
+}
+
+<urn:nanopub:a003> {
+  <urn:nanopub:assertion/a003> <urn:nanopub:v#subject>   "the method" .
+  <urn:nanopub:assertion/a003> <urn:nanopub:v#relation> "USES" .
+  <urn:nanopub:assertion/a003> <urn:nanopub:v#object>   "a 12-layer encoder" .
+  <urn:nanopub:assertion/a003> <urn:nanopub:v#text>     "The method uses a 12-layer encoder." .
+  <urn:nanopub:assertion/a003> <urn:nanopub:v#evidence> "a 12-layer encoder" .
+  <urn:nanopub:assertion/a003> <urn:nanopub:v#evidenceAt> "10.1000/example#p0001-b002" .
+  <urn:nanopub:a003> <urn:nanopub:v#assertion> <urn:nanopub:assertion/a003> .
+  <urn:nanopub:a003> <urn:nanopub:v#source> <urn:nanopub:source/10.1000/example> .
+}
+
+<urn:nanopub:source/10.1000/example> {
+  <urn:nanopub:source> <urn:nanopub:v#paper_title> "Synthetic example paper" .
+  <urn:nanopub:source> <urn:nanopub:v#authors> "A. Author" .
+  <urn:nanopub:source> <urn:nanopub:v#year> "2024" .
+  <urn:nanopub:source> <urn:nanopub:v#identifier> "10.1000/example" .
+  <urn:nanopub:source> <urn:nanopub:v#version> "preprint" .
+}
+
+<urn:nanopub:vocabulary> {
+  <urn:nanopub:vocab#CAUSES> <urn:nanopub:v#description> "the source states or supports a causal claim from subject to object" .
+  <urn:nanopub:vocab#COMPARABLE_TO> <urn:nanopub:v#description> "no significant or meaningful difference was reported" .
+  <urn:nanopub:vocab#CONTRADICTS> <urn:nanopub:v#description> "the subject result conflicts with the object claim" .
+  <urn:nanopub:vocab#CORRELATES_WITH> <urn:nanopub:v#description> "association only, no causal claim in the source" .
+  <urn:nanopub:vocab#EVALUATED_ON> <urn:nanopub:v#description> "the subject is evaluated on the object dataset or benchmark" .
+  <urn:nanopub:vocab#HAS_LIMITATION> <urn:nanopub:v#description> "the subject is limited by the object condition or scope" .
+  <urn:nanopub:vocab#MEASURED_AS> <urn:nanopub:v#description> "the subject is quantified by the object metric/value" .
+  <urn:nanopub:vocab#OUTPERFORMS> <urn:nanopub:v#description> "the subject achieves a better measured result than the object (state metric and margin in qualifiers)" .
+  <urn:nanopub:vocab#PART_OF> <urn:nanopub:v#description> "the subject is a component or subset of the object" .
+  <urn:nanopub:vocab#REPORTS> <urn:nanopub:v#description> "the subject reports the object value or finding" .
+  <urn:nanopub:vocab#SUPPORTS> <urn:nanopub:v#description> "the subject result supports the object hypothesis" .
+  <urn:nanopub:vocab#TRAINED_ON> <urn:nanopub:v#description> "the subject model is trained on the object dataset" .
+  <urn:nanopub:vocab#UNDERPERFORMS> <urn:nanopub:v#description> "the subject achieves a worse measured result than the object" .
+  <urn:nanopub:vocab#USES> <urn:nanopub:v#description> "the subject method/study uses the object material, tool, dataset or model" .
+}

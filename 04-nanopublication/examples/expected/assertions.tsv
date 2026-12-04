@@ -1,0 +1,4 @@
+assertion_id	subject	relation	object	confidence	source_id	paragraph_id	quote
+a001	Model A	OUTPERFORMS	Model B	direct	10.1000/example	p0001-b001	outperforms Model B by 2.5% on set C
+a002	the gain	HAS_LIMITATION	not statistically significant	direct	10.1000/example	p0001-b001	the gain was not significant
+a003	the method	USES	a 12-layer encoder	direct	10.1000/example	p0001-b002	a 12-layer encoder

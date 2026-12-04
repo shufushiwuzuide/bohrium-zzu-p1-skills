@@ -1,0 +1,7 @@
+# Basis for every change. Replace the text after the value with the reason.
+# format: file:line   [was ->] now   reason
+# a line that keeps its placeholder is treated as having no basis
+
+# main-edited.tex:42  Run C gave 0.88 under the same setting.
+main-edited.tex:42   0.88   <reason>
+

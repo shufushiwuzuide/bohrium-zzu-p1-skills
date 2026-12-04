@@ -1,0 +1,44 @@
+{
+  "schema_version": "translation/v1",
+  "source_file": "example.txt",
+  "blocks": [
+    {
+      "id": "p0001-b001",
+      "kind": "body",
+      "extraction_status": "extracted",
+      "method": "glossary",
+      "source": "Molecular docking was used to estimate binding affinity, although the receptor conformation was not relaxed.",
+      "target": "使用分子对接估计结合亲和力，尽管受体构象未做弛豫。"
+    },
+    {
+      "id": "p0001-b002",
+      "kind": "body",
+      "extraction_status": "extracted",
+      "method": "hybrid",
+      "source": "The docking score reached -8.2 kcal/mol, but the estimate is unstable because the sampling was limited.",
+      "target": "对接分数达到 -8.2 kcal/mol，但由于采样有限，该估计并不稳定。"
+    }
+  ],
+  "source_index": [
+    {
+      "id": "p0001-b001",
+      "kind": "body",
+      "text": "Molecular docking was used to estimate binding affinity, although the receptor conformation was not relaxed."
+    },
+    {
+      "id": "p0001-b002",
+      "kind": "body",
+      "text": "The docking score reached -8.2 kcal/mol, but the estimate is unstable because the sampling was limited."
+    }
+  ],
+  "uncertainties": [],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example-v2",
+      "note": "adds method per block and source_index so block completeness is checkable"
+    }
+  ]
+}

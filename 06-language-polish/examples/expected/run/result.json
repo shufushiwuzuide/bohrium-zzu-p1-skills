@@ -1,0 +1,43 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "success",
+  "summary": {
+    "sentences": 3,
+    "changed_sentences": 3,
+    "unchanged_sentences": 0,
+    "glossary_terms": 1,
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "result": {
+    "polished_file": "polished.md",
+    "pairs_file": "sentence-pairs.md",
+    "segments_file": "segments.json",
+    "qa_file": "qa.json",
+    "preserved_file": "preserved.md"
+  },
+  "sources": [
+    {
+      "file": "examples/input/draft.json",
+      "locator_scheme": "sentence id (sNNN) with original text kept verbatim alongside the edit"
+    }
+  ],
+  "uncertainties": [
+    "Whether the authors intended 'proves' as a literal claim cannot be decided from one sentence; flagged for author confirmation."
+  ],
+  "limitations": [
+    "Synthetic text; contains no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example",
+      "note": "shown only to demonstrate the edit-log shape"
+    }
+  ],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  }
+}

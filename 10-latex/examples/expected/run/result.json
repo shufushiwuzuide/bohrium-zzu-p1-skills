@@ -1,0 +1,122 @@
+{
+  "case_id": "EXAMPLE-LATEX-DEMO",
+  "status": "partial",
+  "summary": {
+    "source_files": 1,
+    "labels": 2,
+    "citations": 1,
+    "compile_status": "unavailable",
+    "compile_runs": 0,
+    "compile_attempts": 0,
+    "engine": "",
+    "engine_source": "",
+    "pdf_bytes": 0,
+    "compile_diagnostics": 0,
+    "root_causes": [],
+    "errors": 0,
+    "warnings": 3,
+    "by_code": {
+      "missing_section": 2,
+      "claim_without_basis": 1
+    }
+  },
+  "result": {
+    "main_tex": "main-edited.tex",
+    "pdf": "document.pdf",
+    "preview": "document.png",
+    "compile_log": "compile.log",
+    "diagnostics": "diagnostics.md",
+    "qa_file": "qa.json",
+    "build_manifest": "build-manifest.md",
+    "reproduce_script": "reproduce.sh",
+    "engine_attempts": "engine-attempts.md",
+    "provenance": "provenance.md",
+    "changes_diff": "changes.diff",
+    "human_review": "human-review.md"
+  },
+  "sources": [
+    {
+      "file": "main-edited.tex",
+      "locator": "file in project"
+    }
+  ],
+  "uncertainties": [
+    "compile: unavailable",
+    "no TeX engine and no platform compiler were found; see probes for the manifest paths and PATH entries that were checked",
+    "engine search: looked for a resources manifest (resources.yaml, resources.yml, resources.yaml, resources.yaml); PATH latexmk=no, xelatex=no, lualatex=no, pdflatex=no, tectonic=no; wrappers latex-compiler=no, latex_compiler=no, latexcompile=no, latex-compile=no, latex compiler=no, tex-compiler=no",
+    "No \\section containing 'method'",
+    "No \\section containing 'result'"
+  ],
+  "limitations": [
+    "A successful compile proves the source builds here; it does not prove the content matches the author's intent.",
+    "Rendering was verified only for the engine recorded above; other TeX distributions may differ."
+  ],
+  "change_records": [],
+  "qa": {
+    "errors": 0,
+    "warnings": 3,
+    "by_code": {
+      "missing_section": 2,
+      "claim_without_basis": 1
+    }
+  },
+  "build": {
+    "status": "unavailable",
+    "engine": "",
+    "runs": 0,
+    "pdf": null,
+    "pdf_bytes": 0,
+    "attempts": [],
+    "probes": {
+      "manifest": {
+        "path": "",
+        "command": "",
+        "name": "",
+        "version": "",
+        "tried": [
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\input\\environment\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\input\\environment\\resources.yml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\input\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\input\\..\\environment\\resources.yaml",
+          "D:\\app\\environment\\resources.yaml",
+          "D:\\app\\resources.yaml",
+          "D:\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\environment\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\environment\\resources.yml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\..\\environment\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\environment\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\environment\\resources.yml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\resources.yaml",
+          "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\..\\environment\\resources.yaml",
+          "environment\\resources.yaml",
+          "environment\\resources.yml",
+          "resources.yaml",
+          "..\\environment\\resources.yaml",
+          "\\app\\environment\\resources.yaml",
+          "\\app\\resources.yaml",
+          "\\resources.yaml"
+        ]
+      },
+      "path_binaries": {
+        "latexmk": "",
+        "xelatex": "",
+        "lualatex": "",
+        "pdflatex": "",
+        "tectonic": ""
+      },
+      "wrappers": {
+        "latex-compiler": "",
+        "latex_compiler": "",
+        "latexcompile": "",
+        "latex-compile": "",
+        "latex compiler": "",
+        "tex-compiler": ""
+      },
+      "env": {}
+    },
+    "reason": "no TeX engine and no platform compiler were found; see probes for the manifest paths and PATH entries that were checked",
+    "errors": []
+  },
+  "compile_attempts": []
+}

@@ -1,0 +1,17 @@
+{
+  "terms": [
+    {
+      "source": "molecular docking",
+      "approved_target": "分子对接",
+      "abbreviation": "MD"
+    },
+    {
+      "source": "binding affinity",
+      "approved_target": "结合亲和力"
+    },
+    {
+      "source": "receptor conformation",
+      "approved_target": "受体构象"
+    }
+  ]
+}

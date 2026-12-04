@@ -1,0 +1,24 @@
+{
+  "issues": [
+    {
+      "severity": "warning",
+      "owner": "method",
+      "code": "missing_section",
+      "message": "No \\section containing 'method'"
+    },
+    {
+      "severity": "warning",
+      "owner": "result",
+      "code": "missing_section",
+      "message": "No \\section containing 'result'"
+    }
+  ],
+  "files": [
+    "D:\\新建文件夹 (10)\\Data\\Agents\\system\\2026-12-03\\738f3c81-2be7-4889-adde-8f9e2be0f8c0\\submissions\\latex\\examples\\input\\main.tex"
+  ],
+  "errors": 0,
+  "warnings": 2,
+  "by_code": {
+    "missing_section": 2
+  }
+}

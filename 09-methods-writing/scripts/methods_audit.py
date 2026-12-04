@@ -95,8 +95,41 @@ def values_index(facts: dict) -> dict[str, set[str]]:
             if key:
                 index.setdefault(key.lower(), set()).update(f.get("numeric") or [])
         for n in f.get("numeric") or []:
-            index.setdefault("*", set()).add(n)
+            index.setdefault("*", set()).update(canonical_numbers(n))
     return index
+
+
+def canonical_numbers(value: str) -> set[str]:
+    """Every equivalent written form of one numeric value.
+
+    `0.8` in a config and `80` in a split ratio (or `1,200` and `1200`) are the same fact;
+    without this, a section that says "80/10/10 split" looks unsourced next to
+    `train_fraction: 0.8`.
+    """
+    raw = str(value).strip().replace(",", "")
+    out = {raw}
+    try:
+        f = float(raw)
+    except ValueError:
+        return out
+    out.add(f"{f:g}")
+    if 0 < f <= 1:
+        out.add(f"{f * 100:g}")
+    if f == int(f):
+        out.add(str(int(f)))
+    return out
+
+
+def is_sourced(number: str, index: dict) -> bool:
+    known = index.get("*", set())
+    if not known:
+        return True  # no material at all: cannot be checked, reported elsewhere
+    return bool(canonical_numbers(number) & known)
+
+
+def canon_text(text: str) -> str:
+    """Strip thousands separators so `1,200` is read as 1200 and not as 1 and 200."""
+    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", text)
 
 
 def check(doc: dict, facts: dict) -> list[dict]:
@@ -117,12 +150,12 @@ def check(doc: dict, facts: dict) -> list[dict]:
         issues.extend(parameter_issues(p, index))
 
     text = json.dumps(doc, ensure_ascii=False)
-    for n in sorted(set(NUM.findall(json.dumps(doc.get("steps", ""), ensure_ascii=False)))):
-        if n not in all_numbers:
+    for n in sorted(set(NUM.findall(canon_text(json.dumps(doc.get("steps", ""), ensure_ascii=False))))):
+        if not is_sourced(n, index):
             issues.append(issue("error", "steps", "unsourced_number",
                                 f"Step value '{n}' does not appear anywhere in the supplied material"))
-    for n in sorted(set(NUM.findall(json.dumps(doc.get("setup", ""), ensure_ascii=False)))):
-        if n not in all_numbers:
+    for n in sorted(set(NUM.findall(canon_text(json.dumps(doc.get("setup", ""), ensure_ascii=False))))):
+        if not is_sourced(n, index):
             issues.append(issue("warning", "setup", "unsourced_setup_value",
                                 f"Setup value '{n}' is not in the supplied material"))
 
@@ -146,6 +179,26 @@ def check(doc: dict, facts: dict) -> list[dict]:
         if not (gap.get("owner") or "").strip():
             issues.append(issue("warning", gap.get("item"), "gap_without_owner",
                                 "Say who must confirm the missing detail"))
+
+    # rubric-shaped element checks (steps / datasets / setup / limitations / gaps)
+    try:
+        from completeness import check_all
+    except ImportError:
+        from .completeness import check_all
+    existing = {(i["owner"], i["code"]) for i in issues}
+    for extra in check_all(doc):
+        if (extra["owner"], extra["code"]) not in existing:
+            issues.append(extra)
+
+    # 写得准 / 做得着: cross-source consistency, command agreement, environment, statistics
+    try:
+        from sources import check_all as sources_check
+    except ImportError:
+        from .sources import check_all as sources_check
+    existing = {(i["owner"], i["code"]) for i in issues}
+    for extra in sources_check(doc, facts):
+        if (extra["owner"], extra["code"]) not in existing:
+            issues.append(extra)
     return issues
 
 
@@ -165,7 +218,7 @@ def parameter_issues(p: dict, index: dict) -> list[dict]:
                              "Parameter source names a key not found in the ingested material"))
     numbers = NUM.findall(str(p.get("value")))
     for n in numbers:
-        if index and n not in index.get("*", set()):
+        if index and not is_sourced(n, index):
             out.append(issue("error", name, "parameter_value_not_in_source",
                              f"Value '{n}' is not present in the ingested material"))
     dimensionless = any(k in str(p.get("name", "")).lower()
@@ -202,6 +255,16 @@ def render(doc: dict) -> str:
         lines += [f"## {heading}", ""]
         if isinstance(value, str):
             lines += [value.strip(), ""]
+        elif key == "setup" and isinstance(value, dict):
+            lines += _render_setup(value)
+        elif key == "data" and isinstance(value, list):
+            lines += _render_data(value)
+        elif key == "steps" and isinstance(value, list):
+            lines += _render_steps(value)
+        elif key == "parameters" and isinstance(value, list):
+            lines += _render_parameters(value)
+        elif key == "baselines" and isinstance(value, list):
+            lines += _render_baselines(value)
         elif isinstance(value, list):
             for item in value:
                 if isinstance(item, dict):
@@ -214,8 +277,15 @@ def render(doc: dict) -> str:
             lines += ["— not reported —", ""]
     lines += ["## Reproducibility checklist", ""]
     repro = doc.get("reproducibility") or {}
-    for field in ("command", "code_version", "data_access", "seeds", "hardware"):
+    for field in ("command", "code_version", "environment", "data_access", "seeds", "hardware"):
         lines.append(f"- **{field.replace('_', ' ')}**: {repro.get(field) or '— not reported —'}")
+    resolved = doc.get("resolved_conflicts") or []
+    if resolved:
+        lines += ["", "## Conflicting sources and how they were resolved", "",
+                  "| Parameter | Which source the section follows | Why |", "| --- | --- | --- |"]
+        for r in resolved:
+            lines.append(f"| {cell(r.get('parameter') or r.get('key'))} | "
+                         f"{cell(r.get('used_source') or r.get('source'))} | {cell(r.get('reason'))} |")
     gaps = doc.get("gaps") or []
     if gaps:
         lines += ["", "## Open questions for the authors", "",
@@ -225,12 +295,96 @@ def render(doc: dict) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
+def _render_setup(setup: dict) -> list[str]:
+    out: list[str] = []
+    for phase in ("train", "validation", "test"):
+        block = setup.get(phase)
+        if not block:
+            out.append(f"- **{phase}**: — not reported —")
+            continue
+        if isinstance(block, dict):
+            parts = "; ".join(f"{k} = {v}" for k, v in block.items() if str(v).strip())
+        else:
+            parts = str(block)
+        out.append(f"- **{phase}**: {parts}")
+    repeats = setup.get("repeats")
+    if repeats not in (None, ""):
+        out.append(f"- **repeats**: {repeats}")
+    out.append("")
+    return out
+
+
+def _render_data(items: list) -> list[str]:
+    out: list[str] = []
+    for ds in items:
+        if not isinstance(ds, dict):
+            out.append(f"- {ds}")
+            continue
+        out.append(f"- **{ds.get('name') or 'dataset'}** (version {ds.get('version') or '—'}), "
+                   f"size {ds.get('size') or '—'}; split by {ds.get('split_method') or '—'}.")
+        for s in ds.get("splits") or []:
+            if isinstance(s, dict):
+                out.append(f"  - {s.get('name')}: {s.get('fraction')} — {s.get('purpose') or 'no purpose stated'}")
+    out.append("")
+    return out
+
+
+def _render_steps(steps: list) -> list[str]:
+    out: list[str] = []
+    for i, s in enumerate(steps, start=1):
+        if not isinstance(s, dict):
+            out.append(f"{i}. {s}")
+            continue
+        out.append(f"{i}. {s.get('action') or '—'}")
+        out.append(f"   - input: {s.get('input') or '—'}; output: {s.get('output') or '—'}"
+                   + (f"; check: {s.get('judgement')}" if s.get("judgement") else ""))
+    out.append("")
+    return out
+
+
+def _render_parameters(params: list) -> list[str]:
+    out: list[str] = []
+    for p in params:
+        if not isinstance(p, dict):
+            out.append(f"- {p}")
+            continue
+        unit = p.get("unit") or "-"
+        out.append(f"- `{p.get('name')}` = {p.get('value')} {unit}"
+                   f" (source: {p.get('source') or '—'}; scope: {p.get('scope') or '—'})")
+    out.append("")
+    out.append("Full table with every source locator: `parameter-table.md`.")
+    out.append("")
+    return out
+
+
+def _render_baselines(items: list) -> list[str]:
+    out: list[str] = []
+    for b in items:
+        if not isinstance(b, dict):
+            out.append(f"- {b}")
+            continue
+        out.append(f"- **{b.get('name') or 'baseline'}** (version {b.get('version') or '—'}); "
+                   f"metric {b.get('metric') or '—'}; dispersion {b.get('statistics') or '—'}; "
+                   f"equal budget: {b.get('budget_equal')}"
+                   + (f" — {b.get('notes')}" if b.get("notes") else ""))
+    out.append("")
+    return out
+
+
 def render_params(doc: dict) -> str:
     rows = ["| Parameter | Value | Unit | Source | Scope |", "| --- | --- | --- | --- | --- |"]
     for p in doc.get("parameters") or []:
         if isinstance(p, dict):
             rows.append(f"| {cell(p.get('name'))} | {cell(p.get('value'))} | {cell(p.get('unit'))} | "
                         f"{cell(p.get('source'))} | {cell(p.get('scope'))} |")
+    baselines = [b for b in (doc.get("baselines") or []) if isinstance(b, dict)]
+    if baselines:
+        rows += ["", "| Baseline | Version | Metric | Dispersion / test | Equal budget | What was equalised |",
+                 "| --- | --- | --- | --- | --- | --- |"]
+        for b in baselines:
+            rows.append(f"| {cell(b.get('name'))} | {cell(b.get('version'))} | {cell(b.get('metric'))} | "
+                        f"{cell(b.get('statistics') or b.get('dispersion'))} | "
+                        f"{cell(b.get('budget_equal'))} | {cell(b.get('notes'))} |")
     return "\n".join(rows) + "\n"
 
 
@@ -292,20 +446,37 @@ def cmd_selftest(_args) -> int:
     facts = {"facts": [{"file": "config.yaml", "line": 3, "key": "epochs", "value": "40", "numeric": ["40"]},
                        {"file": "config.yaml", "line": 4, "key": "batch_size", "value": "32", "numeric": ["32"]}]}
     doc = {
-        "setup": "Trained on one GPU for 40 epochs with batch size 32.",
-        "steps": ["Load data.", "Train for 40 epochs.", "Evaluate once on the held-out split."],
-        "data": "Synthetic split documented in the fixture.",
-        "baselines": [{"name": "baseline", "version": "commit abc", "budget_equal": True}],
-        "parameters": [{"name": "epochs", "value": "40", "unit": "", "source": "config.yaml epochs"},
-                       {"name": "batch_size", "value": "32", "unit": "", "source": "config.yaml batch_size"}],
-        "reproducibility": {"command": "python train.py", "code_version": "abc", "data_access": "fixture"},
-        "limitations": "Single split only.",
-        "gaps": [],
+        "setup": {"train": {"device": "1 GPU", "seed": "1234"},
+                   "validation": {"seed": "1234", "split": "dev"},
+                   "test": {"seed": "1234", "split": "held-out"},
+                   "repeats": 3},
+        "steps": [{"id": "s1", "action": "Load the train split", "input": "train split file",
+                    "output": "in-memory tensors"},
+                   {"id": "s2", "action": "Train for 40 epochs", "input": "tensors",
+                    "output": "checkpoint", "judgement": "stop on plateau"},
+                   {"id": "s3", "action": "Evaluate once on the held-out split",
+                    "input": "checkpoint", "output": "metrics.json"}],
+        "data": [{"name": "SyntheticSet", "version": "v1", "size": "1k",
+                   "split_method": "seeded shuffle, seed 1234",
+                   "splits": [{"name": "train", "fraction": 0.8, "purpose": "fit"},
+                              {"name": "test", "fraction": 0.2, "purpose": "final evaluation"}]}],
+        "baselines": [{"name": "baseline", "version": "commit abc", "budget_equal": True,
+                        "metric": "macro F1",
+                        "statistics": "mean ± sd over 3 runs",
+                        "notes": "same split, same tuner budget, identical preprocessing"}],
+        "parameters": [{"name": "epochs", "value": "40", "unit": "epochs", "source": "config.yaml epochs"},
+                       {"name": "batch_size", "value": "32", "unit": "samples", "source": "config.yaml batch_size"}],
+        "reproducibility": {"command": "python train.py --epochs 40 --batch_size 32",
+                            "code_version": "abc1234",
+                            "data_access": "fixture", "seeds": "1234", "hardware": "1 GPU",
+                            "environment": "python 3.11, torch 2.3.1, cuda 12.1"},
+        "limitations": "Results hold only on a single seeded split; no ablation of component B.",
+        "gaps": [{"item": "dataset version", "impact": "split cannot be rebuilt", "owner": "author"}],
     }
     assert not [i for i in check(doc, facts) if i["severity"] == "error"], check(doc, facts)
 
     invented = json.loads(json.dumps(doc))
-    invented["steps"].append("Train for 400 epochs.")
+    invented["steps"].append({"id": "s4", "action": "Train for 400 epochs", "input": "x", "output": "y"})
     assert "unsourced_number" in {i["code"] for i in check(invented, facts)}
 
     bad_param = json.loads(json.dumps(doc))
@@ -320,7 +491,61 @@ def cmd_selftest(_args) -> int:
     del no_budget["baselines"][0]["budget_equal"]
     assert "baseline_budget_unstated" in {i["code"] for i in check(no_budget, facts)}
 
-    print("selftest: PASS (unsourced number, parameter drift, reproducibility, baseline budget)")
+    vague = json.loads(json.dumps(doc))
+    vague["limitations"] = "There are some limitations; future work will address them."
+    assert "limitations_boilerplate" in {i["code"] for i in check(vague, facts)}
+
+    unstructured = json.loads(json.dumps(doc))
+    unstructured["data"] = "Synthetic split."
+    assert "dataset_not_structured" in {i["code"] for i in check(unstructured, facts)}
+
+    no_version = json.loads(json.dumps(doc))
+    no_version["data"][0]["version"] = ""
+    assert "dataset_without_version" in {i["code"] for i in check(no_version, facts)}
+
+    # --- cross-source consistency (sources.py)
+    conflicting = {"facts": facts["facts"] + [
+        {"file": "train.log", "line": 9, "key": "epochs", "value": "30", "numeric": ["30"]}]}
+    assert "parameter_source_conflict" in {i["code"] for i in check(doc, conflicting)}
+
+    resolved = json.loads(json.dumps(doc))
+    resolved["resolved_conflicts"] = [{"parameter": "epochs",
+                                       "reason": "the 30-epoch log line is a resumed run; the config value is the one used"}]
+    assert "parameter_source_conflict" not in {i["code"] for i in check(resolved, conflicting)}
+
+    unwritten = {"facts": facts["facts"] + [
+        {"file": "config.yaml", "line": 7, "key": "weight_decay", "value": "0.01", "numeric": ["0.01"]}]}
+    assert "material_value_not_written" in {i["code"] for i in check(doc, unwritten)}
+
+    command_drift = json.loads(json.dumps(doc))
+    command_drift["reproducibility"]["command"] = "python train.py --epochs 30 --batch_size 32"
+    assert "command_parameter_mismatch" in {i["code"] for i in check(command_drift, facts)}
+
+    no_env = json.loads(json.dumps(doc))
+    del no_env["reproducibility"]["environment"]
+    assert "environment_not_pinned" in {i["code"] for i in check(no_env, facts)}
+
+    vague_env = json.loads(json.dumps(doc))
+    vague_env["reproducibility"]["environment"] = "standard deep learning stack"
+    assert "environment_without_version" in {i["code"] for i in check(vague_env, facts)}
+
+    no_stat = json.loads(json.dumps(doc))
+    del no_stat["baselines"][0]["statistics"]
+    assert "baseline_statistics_missing" in {i["code"] for i in check(no_stat, facts)}
+
+    no_metric = json.loads(json.dumps(doc))
+    del no_metric["baselines"][0]["metric"]
+    assert "baseline_metric_missing" in {i["code"] for i in check(no_metric, facts)}
+
+    open_placeholder = json.loads(json.dumps(doc))
+    open_placeholder["steps"].append({"id": "s5", "action": "Rescale to [待确认：目标分布]",
+                                      "input": "tensors", "output": "tensors"})
+    assert "placeholder_without_gap_entry" in {i["code"] for i in check(open_placeholder, facts)}
+
+    print("selftest: PASS (unsourced number, parameter drift, reproducibility, baseline budget, "
+          "vague limitation, unstructured dataset, missing dataset version, source conflict, "
+          "conflict resolution, unwritten config value, command drift, environment pinning, "
+          "baseline metric/statistics, open placeholder)")
     return 0
 
 

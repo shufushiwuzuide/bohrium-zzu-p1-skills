@@ -1,0 +1,4 @@
+﻿# override used when resuming run 2
+epochs: 30
+batch_size: 32
+seed: 1234

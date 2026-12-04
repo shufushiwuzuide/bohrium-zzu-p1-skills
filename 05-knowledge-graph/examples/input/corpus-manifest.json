@@ -1,0 +1,4 @@
+﻿{"papers":[
+ {"source_id":"10.1000/primary","title":"Synthetic primary paper","authors":["A. Author"],"sha256":"aaa","license":"CC-BY-4.0"},
+ {"source_id":"10.1000/secondary","title":"Synthetic secondary paper","authors":["B. Author"],"sha256":"bbb","license":"CC-BY-4.0"}
+]}

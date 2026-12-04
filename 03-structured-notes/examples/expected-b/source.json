@@ -1,0 +1,56 @@
+{
+  "schema": "section-notes/v1",
+  "source_file": "ex-b.txt",
+  "source_sha256": "f5facf0b52a5dc0adb5e4c02279cd69a9a451a58fc632bf11a8b2e454f235b71",
+  "blocks": [
+    {
+      "id": "p0001-b001",
+      "page": 1,
+      "text": "Abstract",
+      "kind": "heading",
+      "section": "s01",
+      "section_title": "Abstract",
+      "norm": "Abstract",
+      "n_numbers": [],
+      "chars": 8
+    },
+    {
+      "id": "p0001-b002",
+      "page": 1,
+      "text": "We observe a 9% gain on 40 manually annotated records. No significance test is reported.",
+      "kind": "body",
+      "section": "s01",
+      "section_title": "Abstract",
+      "norm": "We observe a 9% gain on 40 manually annotated records. No significance test is reported.",
+      "n_numbers": [
+        "40",
+        "9%"
+      ],
+      "chars": 88
+    },
+    {
+      "id": "p0001-b003",
+      "page": 1,
+      "text": "Results",
+      "kind": "heading",
+      "section": "s02",
+      "section_title": "Results",
+      "norm": "Results",
+      "n_numbers": [],
+      "chars": 7
+    },
+    {
+      "id": "p0001-b004",
+      "page": 1,
+      "text": "The sample is two orders of magnitude smaller than the work we compare against.",
+      "kind": "body",
+      "section": "s02",
+      "section_title": "Results",
+      "norm": "The sample is two orders of magnitude smaller than the work we compare against.",
+      "n_numbers": [],
+      "chars": 79
+    }
+  ],
+  "warnings": [],
+  "note": "Section boundaries follow the paper's own headings. Verify multi-column order against page images."
+}

@@ -1,0 +1,22 @@
+{
+  "issues": [
+    {
+      "severity": "warning",
+      "owner": "export",
+      "code": "vocabulary_not_declared",
+      "message": "Export should declare the relation vocabulary so a downstream reader does not have to guess the allowed values"
+    },
+    {
+      "severity": "warning",
+      "owner": "export",
+      "code": "field_dictionary_missing",
+      "message": "Export should carry a field dictionary (读得懂): names, types and meaning of every field"
+    }
+  ],
+  "errors": 0,
+  "warnings": 2,
+  "by_code": {
+    "vocabulary_not_declared": 1,
+    "field_dictionary_missing": 1
+  }
+}

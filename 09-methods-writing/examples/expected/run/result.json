@@ -1,0 +1,117 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "success",
+  "summary": {
+    "parameters": 5,
+    "baselines": 1,
+    "open_gaps": 2,
+    "ingested_facts": 20,
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "result": {
+    "manuscript": "methods.md",
+    "parameter_table": "parameter-table.md",
+    "ledger": "methods.json",
+    "facts": "facts.json",
+    "qa_file": "qa.json"
+  },
+  "sources": [
+    {
+      "file": "config.yaml",
+      "locator": "line 1"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 2"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 3"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 4"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 5"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 6"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 7"
+    },
+    {
+      "file": "config.yaml",
+      "locator": "line 8"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 2"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 3"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 4"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 5"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 6"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 7"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 8"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 9"
+    },
+    {
+      "file": "dataset-card.md",
+      "locator": "line 10"
+    },
+    {
+      "file": "resume.yaml",
+      "locator": "line 2"
+    },
+    {
+      "file": "resume.yaml",
+      "locator": "line 3"
+    },
+    {
+      "file": "resume.yaml",
+      "locator": "line 4"
+    }
+  ],
+  "uncertainties": [
+    "The baseline was run under a different tuning budget; the comparison is therefore a lower bound, stated as such in the text."
+  ],
+  "limitations": "Only one seeded 80/10/10 split on a single dataset, so split variance is not measured; the baseline was not tuned, so the margin is a lower bound; no ablation of the encoder block.",
+  "change_records": [
+    {
+      "version": "example",
+      "note": "synthetic material, shown to demonstrate the ledger shape"
+    }
+  ],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  }
+}

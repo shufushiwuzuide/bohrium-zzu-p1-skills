@@ -47,6 +47,22 @@ CONFIDENCE = {"direct": "the quoted sentence states it", "indirect": "requires o
               "inferred": "author's reading, not stated"}
 UNITS = re.compile(r"^\S+$")
 
+DEFAULT_FIELD_DICTIONARY = {
+    "assertion.id": "stable identifier, unique within one export",
+    "assertion.text": "the single checkable claim, one judgement per field",
+    "assertion.subject": "the entity the claim is about, as named in the paper",
+    "assertion.relation": "controlled vocabulary value, direction subject -> object",
+    "assertion.object": "the other end of the relation",
+    "assertion.confidence": "direct | indirect | inferred",
+    "assertion.qualifiers": "dataset, metric, margin, significance, dose, temperature …",
+    "assertion.evidence[].paragraph_id": "paragraph id in the extracted source",
+    "assertion.evidence[].quote": "verbatim span, ideally one sentence",
+    "assertion.evidence[].kind": "direct | indirect",
+    "assertion.evidence[].source_id": "must equal provenance.identifier",
+    "provenance.identifier": "DOI / PMID / PMCID / arXiv id of the paper",
+    "provenance.version": "preprint | v1 | published",
+}
+
 
 
 def read_pdf_pages(path):
@@ -188,6 +204,16 @@ def check(doc: dict, source: dict) -> list[dict]:
         for key in ("qualifiers", "scope"):
             if a.get(key) is not None and not isinstance(a[key], (list, dict)):
                 issues.append(issue("error", aid, "invalid_" + key, f"{key} must be a list or object"))
+
+    # rubric-shaped granularity / evidence / chain checks
+    try:
+        from granularity import check_all as granularity_check
+    except ImportError:
+        from .granularity import check_all as granularity_check
+    existing = {(i.get("owner"), i.get("code")) for i in issues}
+    for extra in granularity_check(doc, source):
+        if (extra.get("owner"), extra.get("code")) not in existing:
+            issues.append(extra)
     return issues
 
 
@@ -255,6 +281,14 @@ def to_trig(doc: dict) -> str:
             val = raw if isinstance(raw, (str, int, float)) else "; ".join(map(str, raw))
             lines.append(f'  <{base}source> <{base}v#{key}> "{esc(val)}" .')
     lines.append("}")
+    # declare the vocabulary so a downstream reader does not have to guess it
+    vocab = doc.get("vocabulary") or sorted(RELATIONS)
+    lines.append("")
+    lines.append(f"<{base}vocabulary> {{")
+    for relation in vocab:
+        meaning = RELATIONS.get(relation, "")
+        lines.append(f'  <{base}vocab#{relation}> <{base}v#description> "{esc(meaning)}" .')
+    lines.append("}")
     return "\n".join(lines) + "\n"
 
 
@@ -284,6 +318,7 @@ def export(args) -> int:
 
     (out / "assertions.trig").write_text(to_trig(doc), encoding="utf-8")
     (out / "assertions.tsv").write_text(to_tsv(doc), encoding="utf-8")
+    write_json(out / "field-dictionary.json", doc.get("field_dictionary") or DEFAULT_FIELD_DICTIONARY)
     write_json(out / "nanopub.json", doc)
     write_json(out / "qa.json", {"issues": issues, **stats})
 
@@ -341,11 +376,15 @@ def cmd_selftest(_args) -> int:
         {"id": "p0001-b001", "page": 1, "text": "Model A outperforms Model B by 2.5% on set C.", "readable": True}]}
     good = {
         "provenance": {"paper_title": "T", "authors": ["A"], "year": 2024, "identifier": "10.1000/xyz"},
+        "vocabulary": sorted(RELATIONS),
+        "field_dictionary": {"assertion.id": "stable identifier",
+                             "assertion.text": "the single checkable claim",
+                             "evidence.quote": "verbatim supporting span"},
         "assertions": [{
             "id": "a1", "subject": "Model A", "relation": "OUTPERFORMS", "object": "Model B",
             "text": "Model A outperforms Model B by 2.5% on set C.", "confidence": "direct",
             "qualifiers": {"metric": "accuracy", "margin": "2.5%"},
-            "evidence": [{"paragraph_id": "p0001-b001", "quote": "outperforms Model B by 2.5%",
+            "evidence": [{"paragraph_id": "p0001-b001", "quote": "outperforms Model B by 2.5% on set C",
                           "kind": "direct", "source_id": "10.1000/xyz"}]}]}
     assert not [i for i in check(good, source) if i["severity"] == "error"], check(good, source)
 
@@ -361,7 +400,22 @@ def cmd_selftest(_args) -> int:
     no_prov["provenance"]["identifier"] = ""
     assert "missing_provenance" in {i["code"] for i in check(no_prov, source)}
 
-    print("selftest: PASS (verbatim evidence, controlled relation, provenance)")
+    compound = json.loads(json.dumps(good))
+    compound["assertions"][0]["text"] = ("Model A outperforms Model B by 2.5% on set C, and "
+                                          "it is also cheaper to train, and it needs less memory.")
+    assert "compound_assertion" in {i["code"] for i in check(compound, source)}
+
+    no_scope = json.loads(json.dumps(good))
+    no_scope["assertions"][0]["qualifiers"] = {}
+    no_scope["assertions"][0]["text"] = "Model A outperforms Model B."
+    assert "claim_without_scope" in {i["code"] for i in check(no_scope, source)}
+
+    broken_chain = json.loads(json.dumps(good))
+    broken_chain["assertions"][0]["evidence"][0]["source_id"] = "10.9999/other"
+    assert "source_id_mismatch" in {i["code"] for i in check(broken_chain, source)}
+
+    print("selftest: PASS (verbatim evidence, controlled relation, provenance, compound claim, "
+          "missing scope, broken chain)")
     return 0
 
 

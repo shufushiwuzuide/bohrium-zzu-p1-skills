@@ -2,6 +2,11 @@
 name: section-linked-paper-notes
 description: Turn a real paper into section-aligned structured notes with a paper card, section summaries, reusable knowledge units, and paragraph-level evidence anchors whose quotes are verified verbatim against the source. Use for 文献总结、结构化笔记、论文卡片、章节摘要、知识点提取、证据回链、literature notes, reading a PDF into reusable notes, or building a comparable paper card across a set of papers. Not for producing a plain summary with no evidence links.
 compatibility: Python 3.10+ standard library. PDF input is read with PyMuPDF, else pypdf, else the pdftotext CLI; text/Markdown input needs nothing extra.
+scripts:
+  - scripts/paper_notes.py   # extract / check / finalize / compare / selftest
+  - scripts/structure.py     # section alignment, preconditions, card comparability
+  - scripts/noteindex.py     # anchor kinds, conditions, reuse index, not_reported
+  - scripts/compare.py       # cross-paper table, unit mismatch detection
 ---
 
 # Section-linked paper notes
@@ -73,7 +78,17 @@ heading it recognises. That guess is a starting point, not an answer:
   "notes": [
     {"id": "n001", "section": "s03", "kind": "finding",
      "text": "The gain is 2.5% on the held-out set and was not significant.",
-     "anchors": [{"paragraph_id": "p0006-b003", "quote": "a 2.5% gain that was not significant", "page": 6}],
+     "keywords": ["gain", "significance"],
+     "conditions": ["held-out split", "1,000 rows", "seed 1234"],
+     "anchors": [{"kind": "text", "paragraph_id": "p0006-b003",
+                  "quote": "a 2.5% gain that was not significant", "page": 6}],
+     "confidence": "reported"},
+    {"id": "n002", "section": "s04", "kind": "number",
+     "text": "The headline accuracy is 91.4%.",
+     "keywords": ["accuracy"],
+     "conditions": ["same held-out split"],
+     "anchors": [{"kind": "table", "label": "Table 2", "page": 7,
+                  "paragraph_id": "p0007-b004", "quote": "Accuracy by split"}],
      "confidence": "reported"}
   ],
   "uncertainties": [],
@@ -81,6 +96,17 @@ heading it recognises. That guess is a starting point, not an answer:
   "change_records": []
 }
 ```
+
+A card field the paper does not state is written as a record, not left blank and not
+invented:
+
+```json
+"research_question": {"status": "not_reported",
+                      "reason": "the abstract states a measurement but no explicit question; searched abstract and results"}
+```
+
+That renders as **not reported** — followed by where you looked, which is what a reader
+needs in order to accept the gap.
 
 Rules that make the notes reusable rather than merely readable:
 
@@ -92,7 +118,14 @@ Rules that make the notes reusable rather than merely readable:
   paragraph — that is the whole point of the anchor, and the checker enforces it.
 - **Keep qualifying conditions.** Sample size, split, significance, dose, temperature,
   and "under assumption X" belong in the note; stripping them turns a conditional
-  finding into a false general claim.
+  finding into a false general claim. Put them in `conditions` as well as in the prose:
+  `conditions` is what makes a finding comparable with another paper's, and the checker
+  reads it. A condition that is not in the quoted evidence must be marked
+  `author_judgment: true` on the note instead of being passed off as reported.
+- **Anchor to the chart when the number lives in a chart.** `anchors[].kind` is one of
+  `text`, `figure`, `table`, `equation`, `footnote`; a figure or table anchor also names
+  `label` (e.g. `Table 2`) and `page`. The label must really appear in the extracted
+  paper — a fabricated label is refused, because it reads like evidence without being any.
 - **Numbers carry their unit and precision** exactly as printed. Do not round, convert
   or recompute. If a number appears only in a figure image, mark it unreadable instead
   of estimating.
@@ -103,7 +136,8 @@ Rules that make the notes reusable rather than merely readable:
   section answers and how it feeds the next one.
 
 For a set of papers, run the same card schema for each so the cards can be compared
-side by side; keep one `notes.json` per paper rather than merging claims across papers.
+side by side; keep one `notes.json` per paper rather than merging claims across papers,
+then build the comparison table (section 6).
 
 ## 4. Verify the anchors
 
@@ -117,12 +151,22 @@ paragraph that does not exist, anchors with no quote, and quotes that are not li
 present in the cited paragraph. It warns when a number in a note is absent from its own
 evidence, when a note has no anchor, and when a section summary is empty.
 
+It also checks the four properties the rubric names, which a plain summary cannot satisfy:
+
+| Rubric | What is checked |
+| --- | --- |
+| **对得上** | One summary per source section, present in the paper's own order; a missing section, an unknown section or a reordered summary list is an error |
+| **留得住** | A numeric finding with no condition (sample, split, seed, dose, budget) is flagged `finding_without_condition`; a finding note with no `conditions` list is flagged `finding_without_conditions`; a card whose data field has no size and whose methods field names no baseline is flagged, because two papers could not then be compared. A `not_reported` card field without a reason is flagged |
+| **找得回** | A finding note with no anchor is an error; the quote must occur verbatim; a `figure`/`table` anchor without a label, or with a label that does not occur in the paper, is an error |
+| **用得上** | A note with no `keywords`/`entities` is flagged `note_not_indexable`; `kind` must come from the fixed list; `index.md` must index every note by keyword and by section |
+
 Fix real problems. If a warning is a genuine false positive (for example the number is
 spelled out in the quote), say so in `change_records` instead of weakening the claim.
 
 Run `python .../paper_notes.py selftest` to confirm the checker still catches a
-fabricated anchor, a paraphrase passed off as a quote, and a drifted number. The
-selftest uses synthetic text only; it is not a case result and carries no score.
+fabricated anchor, a paraphrase passed off as a quote, a drifted number, a finding with
+no condition, a fabricated figure label, and a comparison that ranks a percentage against
+a count. The selftest uses synthetic text only; it is not a case result and carries no score.
 
 ## 5. Package
 
@@ -134,17 +178,53 @@ python /skills/weekly-skill/scripts/paper_notes.py finalize \
 
 Outputs:
 
-- `notes.md` — readable notes, section by section, with the evidence quote under each note.
-- `notes.json` — the editable ledger, source of truth for later revision.
+- `notes.md` — readable notes, section by section, with the evidence quote under each note
+  and a `holds when:` line under each finding.
+- `notes.json` — the editable ledger, source of truth for later revision, including the
+  reuse index.
+- `index.md` — keyword → note id, section → note id, kind → note id, evidence kind → note
+  id. This is what makes the notebook reusable without re-reading it.
 - `source.json` — the extracted blocks, so a reviewer can re-run the anchor check.
 - `qa.json` — actual checker findings; never replaced by a claimed quality score.
 - `result.json` — `case_id`, honest `status`, summary counts, sources and hashes,
-  uncertainties, limitations, change records.
+  uncertainties, limitations, change records, and an `evidence_index` mapping each of the
+  four scored properties to the file and line where a reviewer can check it.
 
 `finalize` downgrades `success` to `failed` when the checker reports errors, and to
 `partial` when it reports warnings. Use `--status partial` deliberately when part of
 the paper is unreadable. Fill any task-specific output contract with real values after
 running it; `null` placeholders are not a finished answer.
+
+## 6. Compare the papers
+
+When the case fixes several papers, build the side-by-side table instead of leaving the
+reader to hold them in their head:
+
+```bash
+python /skills/weekly-skill/scripts/paper_notes.py compare \
+  /app/work/a.json /app/work/b.json /app/work/c.json --outdir /app/output
+```
+
+It writes `compare.md` with four blocks:
+
+1. **Cards side by side** — the same five rows for every paper, so a gap in one paper is
+   visible against the others rather than hidden in its own file.
+2. **Conditions each result holds under** — the union of the `conditions` recorded in
+   that paper, which is the column that stops “9% beats 2.5%” from being written when the
+   samples differ by two orders of magnitude.
+3. **Numbers, with the setting they were measured in** — every reported value with its
+   unit, its condition and the note id it came from.
+4. **Size of each notebook** — how many notes each paper yielded, so a thin paper is not
+   mistaken for a settled one.
+
+The checker refuses to let the table mislead: a metric reported in `%` in one paper and in
+`cases` in another is flagged `unit_mismatch`, because the two are not the same quantity;
+a value used in a cross-paper comparison with no condition behind it is flagged
+`metric_without_condition`; a card cell that is empty rather than `not_reported` is
+flagged, because a reader cannot tell “the paper does not say” from “you did not look”.
+
+With a single paper the output says so (`single_paper`) rather than pretending a
+one-column table is a comparison.
 
 ## Failure handling
 
@@ -172,7 +252,9 @@ A schematic note as it appears in `notes.md`:
 ### Section `s03`
 
 - **n001** The gain is 2.5% on the held-out set and was not significant.
-  - evidence @ `p0006-b003` (p.6): “a 2.5% gain that was not significant”
+  - holds when: held-out split; 1,000 rows; seed 1234
+  - evidence @ `p0006-b003 (p.6)`: “a 2.5% gain that was not significant”
+  - confidence: reported
 ```
 
 The bracketed values above demonstrate the interface only; they are not a formal case

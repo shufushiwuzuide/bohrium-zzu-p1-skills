@@ -1,0 +1,3 @@
+# file:line   [was ->] now   reason
+main-edited.tex:36   0.91 -> 0.94   Table 2 of the draft lists 0.94; 0.91 was a transcription error
+# main-edited.tex:42 needs a reason before this becomes a real submission

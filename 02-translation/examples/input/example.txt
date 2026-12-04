@@ -1,0 +1,3 @@
+Molecular docking was used to estimate binding affinity (Fig. 1) [12].
+
+The docking score reached -8.2 kcal/mol, but the effect was not significant at 10 uM.

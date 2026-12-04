@@ -1,0 +1,15 @@
+{
+  "assertion.id": "stable identifier, unique within one export",
+  "assertion.text": "the single checkable claim, one judgement per field",
+  "assertion.subject": "the entity the claim is about, as named in the paper",
+  "assertion.relation": "controlled vocabulary value, direction subject -> object",
+  "assertion.object": "the other end of the relation",
+  "assertion.confidence": "direct | indirect | inferred",
+  "assertion.qualifiers": "dataset, metric, margin, significance, dose, temperature …",
+  "assertion.evidence[].paragraph_id": "paragraph id in the extracted source",
+  "assertion.evidence[].quote": "verbatim span, ideally one sentence",
+  "assertion.evidence[].kind": "direct | indirect",
+  "assertion.evidence[].source_id": "must equal provenance.identifier",
+  "provenance.identifier": "DOI / PMID / PMCID / arXiv id of the paper",
+  "provenance.version": "preprint | v1 | published"
+}

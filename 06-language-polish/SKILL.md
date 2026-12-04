@@ -42,7 +42,8 @@ Fill `target` for every segment, and log each change:
  "source": "The treatment may reduce pain by 30% [12] in adults.",
  "target": "The treatment may reduce pain by 30% in adults [12].",
  "edits": [{"type": "punctuation", "reason": "citation moved to sentence-final position per journal style",
-            "before": "30% [12] in adults"}]}
+            "before": "30% [12] in adults"}],
+ "kept": ["30%", "the hedge 'may'", "the citation marker [12]"]}
 ```
 
 Rules that decide whether a reviewer trusts the output:
@@ -63,8 +64,14 @@ Rules that decide whether a reviewer trusts the output:
 - **Genre register.** A review response is not an abstract; a grant is not a thesis.
   Remove口语化 wording, but do not add promotional adjectives that were not there.
 - **Every changed sentence needs `type` and `reason`.** `type` comes from the fixed list in
-  the script (`grammar`, `word_choice`, `terminology`, `register`, `redundancy`, …).
+  the script (`grammar`, `agreement`, `article`, `preposition`, `collocation`, `tense`,
+  `voice`, `plurality`, `sentence_split`, `sentence_join`, `terminology`, `register`,
+  `redundancy`, `connector`, `word_choice`, `punctuation`, `clarity`, `structure`, `hedge`).
   A reason like “更地道” is not a reason; say what was wrong and what rule fixed it.
+- **Record what you left alone.** Each changed sentence gets `kept: ["2.5%", "Table 2",
+  "'may'"]` naming the numbers, pointers, hedges and terms you deliberately did not touch.
+  This is what lets a reviewer decide whether the edit should have been made at all, and it
+  is written out as `preserved.md`.
 - **Unchanged sentences keep `edits: []`.** Do not invent changes to look thorough, and do
   not silently leave a sentence untouched after claiming you fixed its section.
 
@@ -84,7 +91,19 @@ Errors: a segment with no target, a lost/changed number, unit, citation or cross
 dropped negation, hedging strengthened into an absolute, an invalid edit type, an edit with
 no reason, an unlogged change, and glossary deviation.
 Warnings: hedging merely weakened or added, a dropped condition, a `no_change` label on
-changed text, or a logged edit where nothing changed.
+changed text, a logged edit where nothing changed, or a changed sentence with no `kept` list.
+
+The checker also applies a fixed rule table (`scripts/grammar_rules.py`) so that 改得对 and
+说得像 are measured, not asserted:
+
+| Group | What it flags |
+| --- | --- |
+| 语法 | subject–verb agreement, a/an before a vowel sound (with a sound-exception list, so `a user` and `an hour` are not flagged), double comparative, dangling modifier, spaced punctuation, unclosed parenthesis, hyphen spacing, tense mixing |
+| 语域 | colloquial (`a lot of`, `get`, `pretty`), promotional (`groundbreaking`, `superb`), absolute (`always`, `proves`, `guarantees`), first person repeated three times, stacked nominalisations, repeated connectives, literal-translation patterns (`carry out`, `according to the figure`) |
+| 术语 | rejected variant used in place of the approved term; abbreviation used before its full form; full form repeated after the abbreviation |
+
+Every finding is a `warning` on a specific segment id with the matched text, so the agent
+turns each one into an edit with a reason or records why it is acceptable.
 
 `python .../polish.py selftest` proves the checker still catches dropped negation,
 strengthened hedging, an unlogged change and glossary drift. Synthetic text only — no score.
@@ -102,6 +121,8 @@ python /skills/weekly-skill/scripts/polish.py finalize \
 
 - `polished.md` — the clean, directly usable text (each edit note sits directly under its sentence as a block quote; strip them if the case wants a pristine manuscript — do it in a separate file, not by losing the log).
 - `sentence-pairs.md` — original | edited | type | reason, the auditable view.
+- `preserved.md` — per-sentence list of what was deliberately kept (numbers, pointers,
+  hedges, terms), when any `kept` list is present.
 - `segments.json` — editable ledger; `glossary.json`, `qa.json`, `result.json`.
 
 `finalize` forces `failed` on errors and `partial` on warnings. Fill any task-specific
@@ -120,7 +141,14 @@ contract field with a real value afterwards (`null` is not an answer).
 - **Task asks for content changes** (add literature, strengthen the claim): refuse that
   part explicitly and say why — polish must not fabricate content.
 
-## Minimal example (illustrative only)
+## Minimal example (full, runnable)
+
+`examples/` contains a synthetic three-sentence draft with a real agreement error, an
+article error, a promotional/overstated sentence and a glossary term violation, plus the
+commands and the produced files. See `examples/README.md`; its output is marked as an
+example and is not a result for any official case.
+
+## Illustrative one-pair excerpt
 
 Input: “润色这段摘要，保持限定强度，给出逐句修改说明。”
 

@@ -1,0 +1,13 @@
+{
+  "issues": [
+    {
+      "severity": "info",
+      "owner": "n1",
+      "code": "merge_declared",
+      "message": "Merged 2 surface form(s): same paragraph defines the abbreviation immediately after the full form"
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "by_code": {}
+}

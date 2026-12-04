@@ -1,0 +1,129 @@
+{
+  "papers": [
+    {
+      "paper": "EXAMPLE-NOT-A-CASE",
+      "conditions": [
+        "1,000 rows",
+        "held-out split",
+        "same split",
+        "seed 1234"
+      ],
+      "metrics": [
+        {
+          "note": "n001",
+          "metric": "gain",
+          "value": "2.5",
+          "unit": "%",
+          "condition": "held-out split; 1,000 rows; seed 1234",
+          "section": "s01"
+        },
+        {
+          "note": "n002",
+          "metric": "accuracy",
+          "value": "91.4",
+          "unit": "%",
+          "condition": "same split",
+          "section": "s02"
+        }
+      ],
+      "note_count": 2,
+      "rows": {
+        "research question": {
+          "cell": "**not reported** — the abstract states a measurement but no explicit question; searched abstract and results",
+          "status": "not_reported"
+        },
+        "data": {
+          "cell": "Held-out split of 1,000 synthetic rows, seed 1234.",
+          "status": "reported"
+        },
+        "methods": {
+          "cell": "12-layer encoder compared against a linear baseline.",
+          "status": "reported"
+        },
+        "key findings": {
+          "cell": "A 2.5% gain that was not statistically significant; accuracy 91.4%.",
+          "status": "reported"
+        },
+        "limitations": {
+          "cell": "Only one seeded split was evaluated, so the variance of the gain is unknown.",
+          "status": "reported"
+        }
+      }
+    },
+    {
+      "paper": "EXAMPLE-PAPER-B",
+      "conditions": [
+        "40 records",
+        "manually annotated",
+        "no significance test"
+      ],
+      "metrics": [
+        {
+          "note": "n001",
+          "metric": "gain",
+          "value": "9",
+          "unit": "%",
+          "condition": "40 records; manually annotated; no significance test",
+          "section": "s01"
+        }
+      ],
+      "note_count": 2,
+      "rows": {
+        "research question": {
+          "cell": "**not reported** — the abstract reports a comparison but no question; searched abstract and method",
+          "status": "not_reported"
+        },
+        "data": {
+          "cell": "40 manually annotated records.",
+          "status": "reported"
+        },
+        "methods": {
+          "cell": "Linear baseline only; no encoder ablation.",
+          "status": "reported"
+        },
+        "key findings": {
+          "cell": "A 9% gain on 40 records, without a significance test.",
+          "status": "reported"
+        },
+        "limitations": {
+          "cell": "The sample is two orders of magnitude smaller than the related work it cites.",
+          "status": "reported"
+        }
+      }
+    }
+  ],
+  "by_metric": {
+    "accuracy": [
+      {
+        "paper": "EXAMPLE-NOT-A-CASE",
+        "note": "n002",
+        "metric": "accuracy",
+        "value": "91.4",
+        "unit": "%",
+        "condition": "same split",
+        "section": "s02"
+      }
+    ],
+    "gain": [
+      {
+        "paper": "EXAMPLE-NOT-A-CASE",
+        "note": "n001",
+        "metric": "gain",
+        "value": "2.5",
+        "unit": "%",
+        "condition": "held-out split; 1,000 rows; seed 1234",
+        "section": "s01"
+      },
+      {
+        "paper": "EXAMPLE-PAPER-B",
+        "note": "n001",
+        "metric": "gain",
+        "value": "9",
+        "unit": "%",
+        "condition": "40 records; manually annotated; no significance test",
+        "section": "s01"
+      }
+    ]
+  },
+  "issues": []
+}

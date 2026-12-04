@@ -26,13 +26,32 @@ checker rather than trusting a read-through.
 python /skills/weekly-skill/scripts/citations.py parse refs.bib --out /app/work/library.json
 ```
 
-Use this skill's real install path. `.bib` and a JSON `{"entries": [...]}` form are both
-accepted; each entry keeps `key, type, title, authors, year, journal, volume, issue, pages,
-doi, url, publisher, language`.
+Use this skill's real install path. Accepted inputs:
 
-If the library is a database export (RIS/EndNote/CNKI), convert it to that JSON shape first
-and keep the original file untouched so a reviewer can compare. Never fill a missing field
-by guessing: a missing DOI is reported as `no_identifier`, not patched from a similar title.
+| Format | Suffix / detection | Parsed by |
+| --- | --- | --- |
+| BibTeX | `.bib`, `@type{` | `citations.py parse` |
+| RIS | `.ris`, `TY  - ` | `refparse.parse_ris` |
+| EndNote | `.enw`, `%0 ` | `refparse.parse_enw` |
+| PubMed / MEDLINE | `.nbib`, `PMID- ` | `refparse.parse_nbib` |
+| CNKI / RefWorks tagged | `题名-`/`作者-` blocks | `refparse.parse_cnki` |
+| this skill's JSON | `.json`, `{"entries": [...]}` | `citations.py parse` |
+
+Each entry keeps `key, type, title, authors, year, journal, volume, issue, pages, doi, url,
+publisher, abstract, keywords, language, source_format, raw_locator`. `raw_locator` is the
+line or record number in the file the case supplied, so any entry can be traced back.
+Unrecognised lines are returned in `parse_warnings` — never dropped silently.
+
+Two conversions matter and both are recorded:
+
+- `PubMed` prints `PG 11-9` for pages 11–19; `refparse` expands it only when the rule is
+  unambiguous and leaves other short forms alone.
+- `CNKI` author separators are `;`, `；`, `,` and `，`; the parser splits on all four.
+
+Never fill a missing field by guessing: a missing DOI is reported as `no_identifier`, not
+patched from a similar title. Re-export what you parsed with
+`citations.py convert library.json --to ris|bibtex|json --out ...` so a reviewer can diff the
+normalised record against the original export.
 
 ## 3. Locate every citation
 
@@ -86,8 +105,48 @@ and markers with no list entry.
 Warnings: an uncited entry, a duplicate, a missing DOI/URL, a malformed DOI, and list
 entries that are never cited.
 
+### 挂得对 — placement (sentence level)
+
+`scripts/claim_support.py` splits the manuscript into sentences *with offsets*, maps each
+marker to the sentence containing it, and reports:
+
+| Code | Meaning |
+| --- | --- |
+| `citation_lumped_at_paragraph_end` | the only marker sits on the paragraph's last sentence while earlier sentences also make claims |
+| `claim_without_citation` | a sentence with a numeric / comparative / causal claim carries no marker |
+| `citation_on_non_claim_sentence` | a marker on a sentence that asserts nothing — likely belongs on the next sentence |
+
+Markers inside the reference list are excluded: `[1]` at the start of a bibliography line is
+a list number, not a citation.
+
+### 对得上 — claim ↔ reference match
+
+| Code | Meaning |
+| --- | --- |
+| `claim_citation_no_shared_term` | the cited entry shares no content word with the claim it supports (wrong sentence, or wrong entry) |
+| `claim_citation_weak_overlap` | only a small part of the claim's vocabulary appears in the entry |
+| `year_in_future` / `page_range_reversed` / `doi_placeholder` / `title_placeholder` | metadata that cannot be right — the only offline signal for a fabricated entry |
+
+Chinese claims are compared by character bigrams, so a 中文 claim and a 中文 title can be
+matched without a tokeniser.
+
+**Say what this cannot do.** It cannot confirm that a DOI resolves, that a paper's
+*conclusions* match the sentence, or that a real-looking entry is not fabricated wholesale.
+It measures shared vocabulary only. Put that in `result.json` instead of implying verification.
+
+### 收得净 — cross-language duplicates
+
+`dedupe.same_work_evidence` returns a verdict *and* its basis. New in this version: a Chinese
+record and an English record of the same paper can never match by title, so the only
+defensible offline evidence is a shared locator (journal + volume + pages + year). Even then
+the verdict is `review`, never `same` — two different papers in the same issue would look
+identical, and a wrong merge deletes a real reference.
+
 `python .../citations.py selftest` proves the checker still catches broken list numbering,
-an unresolved marker, a DOI duplicate, and APA formatting. Synthetic entries only.
+an unresolved marker, a DOI duplicate, APA formatting, a marker lumped at a paragraph end, a
+claim with no citation, a claim/reference mismatch, a future year, and that RIS/EndNote/NBIB/
+CNKI exports of one paper all parse to the same DOI while a Chinese/English pair without a
+DOI comes back as `review`. Synthetic entries only.
 
 **What this cannot do**: verify that a DOI resolves, that a quoted paper says what the
 sentence claims, or that an entry is not fabricated wholesale with a plausible DOI. Those
@@ -114,7 +173,14 @@ renumber or merge, with its basis).
 - **Task asks to add references you cannot verify**: refuse that part explicitly — inventing
   a citation is worse than a missing one.
 
-## Minimal example (illustrative only)
+## Minimal example (full, runnable)
+
+`examples/` has a RIS export with a duplicate record, a three-paragraph manuscript with a
+lumped marker and an unsourced claim, the four commands, and the produced files. See
+`examples/README.md`; its output is marked as an example and is not a result for any
+official case.
+
+## Illustrative excerpt
 
 Input: “把这篇稿子的引用按出现顺序重排，合并重复文献，改成 GB/T 7714。”
 

@@ -1,0 +1,21 @@
+{
+  "issues": [
+    {
+      "severity": "warning",
+      "owner": "method",
+      "code": "missing_section",
+      "message": "No \\section containing 'method'"
+    },
+    {
+      "severity": "warning",
+      "owner": "result",
+      "code": "missing_section",
+      "message": "No \\section containing 'result'"
+    }
+  ],
+  "errors": 0,
+  "warnings": 2,
+  "by_code": {
+    "missing_section": 2
+  }
+}

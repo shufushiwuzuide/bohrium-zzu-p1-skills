@@ -1,0 +1,21 @@
+{
+  "issues": [
+    {
+      "severity": "info",
+      "owner": "n001",
+      "code": "condition_not_in_evidence",
+      "message": "Condition '40 records' is not quoted in the evidence; either anchor it or mark the note author_judgment"
+    },
+    {
+      "severity": "info",
+      "owner": "n001",
+      "code": "condition_not_in_evidence",
+      "message": "Condition 'no significance test' is not quoted in the evidence; either anchor it or mark the note author_judgment"
+    }
+  ],
+  "errors": 0,
+  "warnings": 0,
+  "by_code": {
+    "condition_not_in_evidence": 2
+  }
+}

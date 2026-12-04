@@ -1,0 +1,12 @@
+{
+  "terms": [
+    {
+      "source": "encoder",
+      "approved_target": "encoder",
+      "abbreviation": "ENC-12",
+      "do_not_use": [
+        "coder"
+      ]
+    }
+  ]
+}

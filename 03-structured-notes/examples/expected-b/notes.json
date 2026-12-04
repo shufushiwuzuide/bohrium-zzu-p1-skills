@@ -1,0 +1,134 @@
+{
+  "case_id": "EXAMPLE-PAPER-B",
+  "paper_card": {
+    "title": "Synthetic example paper B",
+    "research_question": {
+      "status": "not_reported",
+      "reason": "the abstract reports a comparison but no question; searched abstract and method"
+    },
+    "data": "40 manually annotated records.",
+    "methods": "Linear baseline only; no encoder ablation.",
+    "key_findings": "A 9% gain on 40 records, without a significance test.",
+    "limitations": "The sample is two orders of magnitude smaller than the related work it cites.",
+    "data_anchors": [
+      {
+        "paragraph_id": "p0001-b002",
+        "quote": "40 manually annotated records",
+        "page": 1
+      }
+    ],
+    "key_findings_anchors": [
+      {
+        "paragraph_id": "p0001-b002",
+        "quote": "9% gain",
+        "page": 1
+      }
+    ]
+  },
+  "section_summaries": [
+    {
+      "section": "s01",
+      "title": "Abstract",
+      "summary": "Reports a 9% gain on a 40-record sample without a significance test."
+    },
+    {
+      "section": "s02",
+      "title": "Results",
+      "summary": "Stops at the point estimate; no variance is given."
+    }
+  ],
+  "notes": [
+    {
+      "id": "n001",
+      "section": "s01",
+      "kind": "finding",
+      "text": "A 9% gain was reported on 40 manually annotated records, with no significance test.",
+      "keywords": [
+        "gain",
+        "sample size"
+      ],
+      "conditions": [
+        "40 records",
+        "manually annotated",
+        "no significance test"
+      ],
+      "anchors": [
+        {
+          "kind": "text",
+          "paragraph_id": "p0001-b002",
+          "quote": "9% gain on 40 manually annotated records",
+          "page": 1
+        }
+      ],
+      "confidence": "reported"
+    },
+    {
+      "id": "n002",
+      "section": "s02",
+      "kind": "limitation",
+      "text": "The sample is two orders of magnitude smaller than the compared work, so the gain cannot be read as a reproduction.",
+      "keywords": [
+        "sample size",
+        "reproducibility"
+      ],
+      "anchors": [
+        {
+          "kind": "text",
+          "paragraph_id": "p0001-b004",
+          "quote": "two orders of magnitude smaller",
+          "page": 1
+        }
+      ],
+      "author_judgment": true
+    }
+  ],
+  "uncertainties": [
+    "Whether the 40 records were split at all is not stated."
+  ],
+  "limitations": [
+    "Synthetic example; no official case content."
+  ],
+  "change_records": [
+    {
+      "version": "example-b-v1",
+      "note": "second synthetic paper so the comparison table has two rows"
+    }
+  ],
+  "index": {
+    "by_keyword": {
+      "gain": [
+        "n001"
+      ],
+      "reproducibility": [
+        "n002"
+      ],
+      "sample size": [
+        "n001",
+        "n002"
+      ]
+    },
+    "by_section": {
+      "s01": [
+        "n001"
+      ],
+      "s02": [
+        "n002"
+      ]
+    },
+    "by_kind": {
+      "finding": [
+        "n001"
+      ],
+      "limitation": [
+        "n002"
+      ]
+    },
+    "by_anchor_kind": {
+      "text": [
+        "n001",
+        "n002"
+      ]
+    },
+    "note_count": 2
+  }
+}

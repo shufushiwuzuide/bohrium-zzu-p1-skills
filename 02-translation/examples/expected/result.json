@@ -1,0 +1,56 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "status": "partial",
+  "summary": {
+    "total_blocks": 2,
+    "translated_blocks": 2,
+    "source_sha256": null,
+    "qa_errors": 0,
+    "qa_warnings": 0
+  },
+  "result": {
+    "translation_file": "bilingual.md",
+    "structured_blocks_file": "translation.json",
+    "qa_file": "qa.json",
+    "glossary_file": "glossary.json",
+    "terminology_report": "terminology.md"
+  },
+  "sources": [
+    {
+      "file": "example.txt",
+      "sha256": null,
+      "locator_scheme": "PDF page + stable block id; blocks retain verbatim extracted source",
+      "blocks": [
+        {
+          "id": "p0001-b001",
+          "pages": null,
+          "kind": "body"
+        },
+        {
+          "id": "p0001-b002",
+          "pages": null,
+          "kind": "body"
+        }
+      ]
+    }
+  ],
+  "uncertainties": [],
+  "limitations": [
+    "Automated checks do not prove semantic adequacy or correct PDF reading order.",
+    "Terms, claims and OCR uncertainties require source-image or human review when flagged."
+  ],
+  "change_records": [
+    {
+      "version": "example-v2",
+      "note": "adds method per block and source_index so block completeness is checkable"
+    }
+  ],
+  "qa": {},
+  "terminology": {
+    "terms_checked": 3,
+    "terms_consistent": 3,
+    "terms_with_drift": 0,
+    "consistency_rate": 100.0,
+    "sections": 1
+  }
+}

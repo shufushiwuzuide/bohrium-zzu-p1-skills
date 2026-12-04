@@ -1,0 +1,100 @@
+{
+  "case_id": "EXAMPLE-FORMULA-AND-TABLE",
+  "status": "success",
+  "summary": {
+    "pages_in_scope": 1,
+    "page_count": 1,
+    "blocks": 6,
+    "headings": 1,
+    "captions": 0,
+    "equations": 2,
+    "tables": 0,
+    "table_grids_recovered": 0,
+    "formulas_recovered": 2,
+    "unreadable_pages": [],
+    "source_sha256": "55f002b80732f25bcd61ec66830727550f32a2fd6b1378d034fefd0292a7918f",
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  },
+  "result": {
+    "markdown": "document.md",
+    "blocks_table": "blocks.md",
+    "tables_markdown": "tables.md",
+    "formulas_markdown": "formulas.md",
+    "running_heads": "running-heads.md",
+    "structured_json": "document.json",
+    "qa_file": "qa.json"
+  },
+  "evidence_index": {
+    "提得全 / completeness": {
+      "body_blocks": 3,
+      "captions": 0,
+      "references": 0,
+      "running_heads_moved_out": 0,
+      "where": "blocks.md (per-block), running-heads.md (what was removed)"
+    },
+    "排得对 / reading order": {
+      "extraction_method": "pymupdf-blocks (per-block bbox available)",
+      "pages_with_layout_record": 1,
+      "column_modes": [
+        "double"
+      ],
+      "where": "document.json → pages[i].layout {mode, bands, gutter, spanning}"
+    },
+    "拆得清 / structure": {
+      "headings": 1,
+      "sections": 1,
+      "tables": 0,
+      "formulas": 2,
+      "where": "tables.md (Markdown + HTML grid), formulas.md (numbered对照)"
+    },
+    "核得回 / verifiability": {
+      "blocks_with_page": 6,
+      "blocks_with_bbox": 6,
+      "unreadable_pages": [],
+      "where": "every block id is pNNNN-bNNN with page + bbox in document.json"
+    }
+  },
+  "environment": {
+    "extraction_method": "pymupdf-blocks (per-block bbox available)",
+    "tools_present": {
+      "declared_tools": {
+        "pdf-text-tool": false,
+        "pdf-render-tool": false,
+        "ocr-tool": false,
+        "latex-compiler": false,
+        "office-renderer": false,
+        "browser-automation": false,
+        "font-discovery": false,
+        "scientific-python": false
+      },
+      "python_libraries": {
+        "pymupdf": true,
+        "fitz": true,
+        "pypdf": false,
+        "pdfplumber": false,
+        "pdftotext": false
+      }
+    }
+  },
+  "sources": [
+    {
+      "file": "formula.pdf",
+      "sha256": "55f002b80732f25bcd61ec66830727550f32a2fd6b1378d034fefd0292a7918f",
+      "locator_scheme": "page number + block id (pNNNN-bNNN), with bbox and section title per block"
+    }
+  ],
+  "uncertainties": [],
+  "limitations": [
+    "Reading order is inferred from block geometry; multi-column and floating elements still need a page-image check.",
+    "A page without a text layer is OCR'd only when the case declares an OCR tool; otherwise it is reported as unreadable rather than reconstructed.",
+    "Merged cells come from the PDF's own cell rectangles when PyMuPDF can read them; on a page without ruling lines the grid is rebuilt from whitespace and no span is asserted."
+  ],
+  "change_records": [],
+  "qa": {
+    "errors": 0,
+    "warnings": 0,
+    "by_code": {}
+  }
+}

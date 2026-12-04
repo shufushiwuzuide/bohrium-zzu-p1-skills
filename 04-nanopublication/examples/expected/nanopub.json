@@ -1,0 +1,72 @@
+{
+  "case_id": "EXAMPLE-NOT-A-CASE",
+  "provenance": {
+    "paper_title": "Synthetic example paper",
+    "authors": [
+      "A. Author"
+    ],
+    "year": 2024,
+    "identifier": "10.1000/example",
+    "version": "preprint"
+  },
+  "assertions": [
+    {
+      "id": "a001",
+      "subject": "Model A",
+      "relation": "OUTPERFORMS",
+      "object": "Model B",
+      "text": "Model A outperforms Model B by 2.5% on set C.",
+      "confidence": "direct",
+      "qualifiers": {
+        "metric": "accuracy",
+        "margin": "2.5%",
+        "dataset": "set C"
+      },
+      "evidence": [
+        {
+          "source_id": "10.1000/example",
+          "paragraph_id": "p0001-b001",
+          "quote": "outperforms Model B by 2.5% on set C",
+          "kind": "direct"
+        }
+      ]
+    },
+    {
+      "id": "a002",
+      "subject": "the gain",
+      "relation": "HAS_LIMITATION",
+      "object": "not statistically significant",
+      "text": "The observed gain was not statistically significant.",
+      "confidence": "direct",
+      "qualifiers": [],
+      "evidence": [
+        {
+          "source_id": "10.1000/example",
+          "paragraph_id": "p0001-b001",
+          "quote": "the gain was not significant",
+          "kind": "direct"
+        }
+      ]
+    },
+    {
+      "id": "a003",
+      "subject": "the method",
+      "relation": "USES",
+      "object": "a 12-layer encoder",
+      "text": "The method uses a 12-layer encoder.",
+      "confidence": "direct",
+      "qualifiers": [],
+      "evidence": [
+        {
+          "source_id": "10.1000/example",
+          "paragraph_id": "p0001-b002",
+          "quote": "a 12-layer encoder",
+          "kind": "direct"
+        }
+      ]
+    }
+  ],
+  "uncertainties": [],
+  "limitations": [],
+  "change_records": []
+}

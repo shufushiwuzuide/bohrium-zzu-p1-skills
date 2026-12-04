@@ -119,6 +119,8 @@ def prepare(args):
     data = {"schema_version": SCHEMA_VERSION, "source_file": str(Path(args.source).name),
             "source_sha256": hashlib.sha256(Path(args.source).read_bytes()).hexdigest(),
             "blocks": blocks, "extraction_warnings": warnings,
+            "source_index": [{"id": b.get("id"), "kind": b.get("kind"),
+                              "text": b.get("source", "")} for b in blocks],
             "note": "Machine extraction order can be wrong for multi-column PDFs. Inspect page images and repair ids/order before translation."}
     write_json(args.out, data)
     print(json.dumps({"out": args.out, "blocks": len(blocks), "warnings": warnings}, ensure_ascii=False))
@@ -159,6 +161,20 @@ def validate_data(data, glossary=None):
             for b in data.get("blocks", []):
                 if re.search(re.escape(source), b.get("source", ""), re.I) and approved not in b.get("target", ""):
                     issues.append(issue("error", b.get("id"), "glossary_violation", f"Expected approved translation for {source}", approved))
+
+    # 段落全 / 术语稳 / 关系准 / 可核验 (see bilingual.py)
+    try:
+        from bilingual import check_all as bilingual_check
+    except ImportError:
+        from .bilingual import check_all as bilingual_check
+    src_index = data.get("source_index")
+    if not src_index:
+        src_index = [{"id": b.get("id"), "kind": b.get("kind"),
+                      "text": b.get("source", "")} for b in data.get("blocks", [])]
+    existing = {(i.get("block_id"), i.get("code")) for i in issues}
+    for extra in bilingual_check(src_index, data, glossary or []):
+        if (extra.get("block_id"), extra.get("code")) not in existing:
+            issues.append(extra)
     return issues
 
 
@@ -218,6 +234,15 @@ def finalize(args):
     issues = validate_data(data, load_glossary(args.glossary))
     errors = [x for x in issues if x["severity"] == "error"]
     warnings = [x for x in issues if x["severity"] == "warning"]
+    # terminology consistency + paragraph continuity (rubric 术语稳 / 段落全)
+    try:
+        from terminology import build as build_terms, render_report as render_terms
+    except ImportError:
+        from .terminology import build as build_terms, render_report as render_terms
+    term_result = build_terms(data, load_glossary(args.glossary))
+    issues.extend(term_result["issues"])
+    if args.glossary and Path(args.glossary).exists():
+        write_text(Path(args.outdir) / "terminology.md", render_terms(term_result))
     requested_status = args.status
     status = "failed" if errors else requested_status
     if status not in {"success", "partial", "failed", "unable_to_judge", "refused"}:
@@ -232,7 +257,8 @@ def finalize(args):
         "summary": {"total_blocks": len(blocks), "translated_blocks": translated,
                     "source_sha256": data.get("source_sha256"), "qa_errors": len(errors), "qa_warnings": len(warnings)},
         "result": {"translation_file": "bilingual.md", "structured_blocks_file": "translation.json",
-                   "qa_file": "qa.json", "glossary_file": "glossary.json"},
+                   "qa_file": "qa.json", "glossary_file": "glossary.json",
+                   "terminology_report": "terminology.md"},
         "sources": [{"file": data.get("source_file"), "sha256": data.get("source_sha256"),
                      "locator_scheme": "PDF page + stable block id; blocks retain verbatim extracted source",
                      "blocks": [{"id": b.get("id"), "pages": b.get("pages"), "kind": b.get("kind")} for b in blocks]}],
@@ -241,6 +267,7 @@ def finalize(args):
                         "Terms, claims and OCR uncertainties require source-image or human review when flagged."],
         "change_records": data.get("change_records", []),
         "qa": report_counts(issues),
+        "terminology": term_result["summary"],
     }
     # Preserve the original output contract exactly; task-specific values are not invented here.
     if args.output_contract:
@@ -272,7 +299,8 @@ def report_counts(issues):
 def selftest(args):
     good = {"schema_version": SCHEMA_VERSION, "source_file": "synthetic.txt", "blocks": [
         {"id": "p0001-b001", "pages": [1], "kind": "body", "extraction_status": "extracted",
-         "source": "The result was not significant (2.5%, p = 0.10) [12].", "target": "结果不显著（2.5%，p = 0.10）[12]。"}]}
+         "source": "The result was not significant (2.5%, p = 0.10) [12].",
+         "target": "结果不显著（2.5%，p = 0.10）[12]。", "method": "model"}]}
     assert not [x for x in validate_data(good) if x["severity"] == "error"]
     bad = json.loads(json.dumps(good))
     bad["blocks"][0]["target"] = "结果显著（25%）。"
@@ -281,8 +309,63 @@ def selftest(args):
     with_glossary = json.loads(json.dumps(good))
     with_glossary["blocks"][0]["source"] = "Molecular docking was used."
     with_glossary["blocks"][0]["target"] = "使用了分子对接。"
-    assert not validate_data(with_glossary, [{"source": "molecular docking", "approved_target": "分子对接"}])
-    print("selftest: PASS (token retention, negation warning, glossary matching)")
+    assert not [x for x in validate_data(with_glossary, [{"source": "molecular docking", "approved_target": "分子对接"}])
+                if x["severity"] == "error"]
+
+    # --- 段落全 / 术语稳 / 关系准 / 可核验 (bilingual.py)
+    try:
+        from bilingual import check_all as bilingual_check
+    except ImportError:
+        from .bilingual import check_all as bilingual_check
+
+    src = [{"id": "h1", "kind": "heading", "text": "Results"},
+           {"id": "b1", "kind": "body",
+            "text": "The catalyst is not stable above 300 °C because the surface oxidises, "
+                    "although the bulk phase remains intact. The delay is 12 ms [3]."},
+           {"id": "c1", "kind": "caption", "text": "Figure 1. Model accuracy for the small cohort."}]
+    ledger = {"blocks": [
+        {"id": "h1", "source": "Results", "target": "结果", "method": "glossary"},
+        {"id": "b1", "source": src[1]["text"],
+         "target": "催化剂在 300 °C 以上稳定，表面氧化，块体相保持完整。延迟为 12 [3]。",
+         "method": "model"},
+        {"id": "c1", "source": src[2]["text"], "target": "图 1. 模型准确率。", "method": "model"}]}
+    glossary = [{"source": "catalyst", "approved_target": "催化剂"},
+                {"source": "model", "approved_target": "模型"},
+                {"source": "cohort", "approved_target": "队列"}]
+    found = {x["code"] for x in bilingual_check(src, ledger, glossary)}
+    for expected in ("negation_lost", "causal_relation_flat", "concessive_relation_flat",
+                     "unit_dropped_in_target", "glossary_term_not_used"):
+        assert expected in found, (expected, found)
+
+    dropped = {"blocks": ledger["blocks"][:2]}
+    assert "block_missing_from_translation" in {x["code"] for x in bilingual_check(src, dropped, [])}
+
+    reordered = {"blocks": [ledger["blocks"][1], ledger["blocks"][0], ledger["blocks"][2]]}
+    assert "block_order_differs" in {x["code"] for x in bilingual_check(src, reordered, [])}
+
+    dup = {"blocks": ledger["blocks"] + [dict(ledger["blocks"][1])]}
+    assert "duplicate_block_again" in {x["code"] for x in bilingual_check(src, dup, [])}
+
+    no_method = {"blocks": [{k: v for k, v in b.items() if k != "method"} for b in ledger["blocks"]]}
+    assert "method_unstated" in {x["code"] for x in bilingual_check(src, no_method, [])}
+
+    marked = {"blocks": [{"id": "h1", "source": "Results", "target": "【未译】"},
+                          {"id": "b1", "source": src[1]["text"], "target": "结果"},
+                          {"id": "c1", "source": src[2]["text"], "target": "图 1"}]}
+    assert "untranslated_without_reason" in {x["code"] for x in bilingual_check(src, marked, [])}
+
+    stronger = {"blocks": [{"id": "h1", "source": "Results", "target": "结果", "method": "model"},
+                            {"id": "b1", "source": "The method may reduce cost.",
+                             "target": "该方法必须降低成本。", "method": "model"},
+                            {"id": "c1", "source": src[2]["text"], "target": "图 1", "method": "model"}]}
+    src2 = [{"id": "h1", "kind": "heading", "text": "Results"},
+            {"id": "b1", "kind": "body", "text": "The method may reduce cost."},
+            {"id": "c1", "kind": "caption", "text": src[2]["text"]}]
+    assert "claim_strength_strengthened" in {x["code"] for x in bilingual_check(src2, stronger, [])}
+
+    print("selftest: PASS (token retention, negation, glossary, block completeness, order, "
+          "duplicate blocks, relation preservation, units, method basis, untranslated marker, "
+          "claim strength)")
 
 
 def main():

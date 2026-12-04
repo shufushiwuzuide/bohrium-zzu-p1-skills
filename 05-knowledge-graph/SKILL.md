@@ -85,7 +85,6 @@ Discipline that the checker actually tests:
   no edge. Note the gap in `uncertainties`.
 
 ## 4. Check and query
-
 ```bash
 python /skills/weekly-skill/scripts/evidence_graph.py check \
   /app/work/graph.json --source /app/work/source.json --out /app/work/qa.json
@@ -102,6 +101,23 @@ evidence, duplicate edge, empty query result with no explanation.
 
 The query command answers against the declared graph only. An empty result says the graph
 has no such edge — it does not prove the paper never says it, and the output says so.
+
+### Two-paper input (this case's revision)
+
+The 阅读15 input revision changes what a correct graph looks like. The checks below are
+specific to it:
+
+| Requirement | What is checked |
+| --- | --- |
+| 每篇独立 source_id | Every node/edge evidence must carry a `source_id`, and it must appear in `corpus-manifest.json` |
+| 不得把两篇的条件/数值合成一个结论 | Evidence mixing two papers without `cross_paper_basis` or `merge_basis` → `node_mixes_papers` / `edge_mixes_papers` |
+| 相同通用术语不等于同一对象 | A generic label (`the model`, `the method`, `the dataset`…) used in both papers must either carry a `merge_basis` or be listed in `do_not_merge` |
+| 位置是 JATS 段落 ID，不是 PDF 页码 | A locator that looks like `Page 3` or a bare integer → `locator_is_page_not_paragraph` |
+| 至少 3 个真实查询 | Fewer than three → `fewer_than_three_queries`; an empty result without `why` is reported |
+| 无法确定的关系要列出 | `undetermined_relations` must be present, so a reader knows what the graph does not claim |
+
+Put the manifest inside the graph file as `corpus_manifest`, or pass the same structure, so a
+run can validate provenance without a second file path.
 
 `python .../evidence_graph.py selftest` confirms the checker still catches a merge without
 basis, a paraphrased quote and an invented relation. Synthetic data only; no score implied.

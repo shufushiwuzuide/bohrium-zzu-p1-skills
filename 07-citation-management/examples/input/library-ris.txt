@@ -1,0 +1,32 @@
+TY  - JOUR
+AU  - Zhang, San
+TI  - A 12% yield gain for the same reaction
+JO  - Journal of Synthetic Fixtures
+PY  - 2020
+VL  - 4
+SP  - 11
+EP  - 19
+DO  - 10.1000/fixture-a
+ER  - 
+
+TY  - JOUR
+AU  - Li, Si
+TI  - Medieval poetry and its metre
+JO  - Journal of Synthetic Fixtures
+PY  - 2021
+VL  - 5
+SP  - 21
+EP  - 29
+DO  - 10.1000/fixture-b
+ER  - 
+
+TY  - JOUR
+AU  - Zhang, San
+TI  - A 12 percent yield gain for the same reaction
+JO  - J Synthetic Fixtures
+PY  - 2020
+VL  - 4
+SP  - 11
+EP  - 19
+DO  - 10.1000/fixture-a
+ER  - 

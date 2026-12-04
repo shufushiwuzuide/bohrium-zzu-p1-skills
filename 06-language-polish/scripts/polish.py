@@ -48,7 +48,7 @@ CONDITIONAL = re.compile(r"\b(?:if|unless|provided that|assuming|under .{0,40}co
 EDIT_TYPES = {"grammar", "spelling", "punctuation", "word_choice", "collocation",
               "tense", "voice", "article", "preposition", "plurality", "sentence_split",
               "sentence_join", "terminology", "register", "redundancy", "connector",
-              "clarity", "structure", "no_change"}
+              "clarity", "structure", "agreement", "hedge", "no_change"}
 
 
 def norm(text: str) -> str:
@@ -207,6 +207,10 @@ def check(doc: dict, glossary: list[dict]) -> list[dict]:
         if changed and not edits:
             issues.append(issue("error", sid, "unlogged_change",
                                 "Sentence changed without an edit record"))
+        if changed and not edits and not (seg.get("kept") or []):
+            issues.append(issue("warning", sid, "no_preservation_note",
+                                "A changed sentence should state which elements were kept "
+                                "(numbers, citations, hedges) so a reader can check the edit"))
         if not changed and edits:
             issues.append(issue("warning", sid, "logged_without_change",
                                 "Edit recorded but the text is unchanged"))
@@ -234,6 +238,16 @@ def check(doc: dict, glossary: list[dict]) -> list[dict]:
             if approved not in (seg.get("target") or ""):
                 issues.append(issue("error", seg.get("id"), "terminology_deviation",
                                     f"Approved rendering for '{src}' is missing", {"approved": approved}))
+
+    # 改得对 / 说得像: rule-based grammar and register signals (see grammar_rules.py)
+    try:
+        from grammar_rules import check_all as rule_check
+    except ImportError:
+        from .grammar_rules import check_all as rule_check
+    existing = {(i.get("owner"), i.get("code")) for i in issues}
+    for extra in rule_check(doc.get("segments", []), glossary, doc.get("genre")):
+        if (extra.get("owner"), extra.get("code")) not in existing:
+            issues.append(extra)
     return issues
 
 
@@ -260,6 +274,11 @@ def render(doc: dict) -> str:
             lines += [f"## {seg.get('target') or seg.get('source')}", ""]
             continue
         lines.append(seg.get("target", ""))
+        if seg.get("kept"):
+            lines.append("")
+            lines.append("> `" + str(seg.get('id')) + "` · kept unchanged · "
+                         + "; ".join(str(k) for k in seg["kept"]))
+            lines.append("")
         if seg.get("edits"):
             lines.append("")
             for e in seg["edits"]:
@@ -278,6 +297,18 @@ def render_pair(doc: dict) -> str:
         reason = " / ".join(e.get("reason", "") for e in seg.get("edits", [])) or "—"
         rows.append(f"| {seg.get('id')} | {cell(seg.get('source'))} | {cell(seg.get('target'))} | {types} | {cell(reason)} |")
     return "\n".join(rows) + "\n"
+
+
+def render_kept(doc: dict) -> str:
+    """每一项改写旁边都写明哪些内容被原样保留，供第三方判断这处该不该改。"""
+    rows = ["| id | preserved elements |", "| --- | --- |"]
+    any_row = False
+    for seg in doc.get("segments", []):
+        if seg.get("kind") == "heading" or not seg.get("kept"):
+            continue
+        any_row = True
+        rows.append(f"| {seg.get('id')} | {cell('; '.join(str(k) for k in seg['kept']))} |")
+    return "\n".join(rows) + "\n" if any_row else ""
 
 
 def cell(value) -> str:
@@ -301,6 +332,9 @@ def finalize(args) -> int:
 
     (out / "polished.md").write_text(render(doc), encoding="utf-8")
     (out / "sentence-pairs.md").write_text(render_pair(doc), encoding="utf-8")
+    kept = render_kept(doc)
+    if kept:
+        (out / "preserved.md").write_text(kept, encoding="utf-8")
     write_json(out / "segments.json", doc)
     write_json(out / "glossary.json", {"terms": glossary})
     write_json(out / "qa.json", {"issues": issues, **stats})
@@ -311,7 +345,8 @@ def finalize(args) -> int:
                     "unchanged_sentences": total - changed,
                     "glossary_terms": len(glossary), **stats},
         "result": {"polished_file": "polished.md", "pairs_file": "sentence-pairs.md",
-                   "segments_file": "segments.json", "qa_file": "qa.json"},
+                   "segments_file": "segments.json", "qa_file": "qa.json",
+                   **({"preserved_file": "preserved.md"} if kept else {})},
         "sources": [{"file": args.source_name or doc.get("source_file") or "input draft",
                      "locator_scheme": "sentence id (sNNN) with original text kept verbatim alongside the edit"}],
         "uncertainties": list(doc.get("uncertainties") or [])
